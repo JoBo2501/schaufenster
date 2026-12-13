@@ -73,9 +73,14 @@ nav .links a:hover{opacity:1;background:var(--card)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;border:1px solid var(--line);background:transparent;font:500 15px/1 var(--f);cursor:pointer;text-decoration:none;color:var(--ink);white-space:nowrap;transition:background var(--t1),border-color var(--t1),box-shadow var(--t1),transform var(--t1) var(--e)}
 .btn:hover{border-color:rgba(241,235,223,.4);background:var(--card)}
 .btn.ico{width:46px;padding:0}.btn.ico[aria-pressed=true]{background:var(--ink);color:#0b0d16}
+#ton{position:relative}
+#tonhint{position:absolute;top:calc(100% + 19px);left:50%;transform:translateX(-50%);font:400 12px/1 var(--f);letter-spacing:.02em;color:rgba(241,235,223,.62);white-space:nowrap;pointer-events:none;opacity:0;transition:opacity 1.2s ease;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+#tonhint.on{opacity:1}
+#ton.ring::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:1px solid rgba(241,235,223,.5);pointer-events:none;animation:tonring 2.4s ease-out 1 forwards}
+@keyframes tonring{from{transform:scale(1);opacity:.8}to{transform:scale(1.5);opacity:0}}
 .btn.pri{background:var(--acc);border-color:var(--acc);color:#1a0b03;font-weight:600}
 .btn.pri:hover{background:#ff8b4d;box-shadow:0 0 0 6px rgba(255,122,53,.16),0 10px 40px -8px rgba(255,122,53,.6)}
-@media(max-width:430px){nav{gap:8px}nav .btn.ico{width:40px;min-height:40px}#tour{padding:0 14px;min-height:40px}}
+@media(max-width:430px){nav{gap:8px}nav .btn.ico{width:40px;min-height:40px}#tour{padding:0 14px;min-height:40px}#tonhint{top:calc(100% + 17px)}}
 @media(max-width:860px){nav .links{display:none}nav{padding:10px 14px}.brand{letter-spacing:.01em}}
 
 /* Kapitelleiste */
@@ -395,7 +400,7 @@ footer .dev{justify-content:flex-start;gap:14px;margin-top:22px;opacity:.42;font
   <a class="brand" href="#s-galaxie"><i></i>Kanzlei-Automatik</a>
   <span class="links"><a href="#s-eingang">Die Reise</a><a href="#s-explorer">Explorer</a><a href="#s-ablaeufe">Abläufe</a><a href="#s-grundsaetze">Grundsätze</a><a href="#s-geheimnis">Verschwiegenheit</a></span>
   <button class="btn ico" id="pause" type="button" aria-pressed="false" aria-label="Bewegung anhalten"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
-  <button class="btn ico" id="ton" type="button" hidden aria-pressed="false" aria-label="Ton einschalten" title="Ton an"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="tn-an" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" style="display:none"/><path class="tn-aus" d="M17 9.5l5 5M22 9.5l-5 5"/></svg></button>
+  <button class="btn ico" id="ton" type="button" hidden aria-pressed="false" aria-label="Ton einschalten" title="Ton an"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="tn-an" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" style="display:none"/><path class="tn-aus" d="M17 9.5l5 5M22 9.5l-5 5"/></svg><span id="tonhint" aria-hidden="true">mit Ton erleben</span></button>
   <button class="btn ico" id="vollbild" type="button" hidden aria-pressed="false" aria-label="Vollbild" title="Vollbild"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="vb-auf" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="vb-zu" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5" style="display:none"/></svg></button>
   <button class="btn pri" id="tour" type="button">▶ Rundgang</button>
 </nav>
@@ -1046,7 +1051,7 @@ function makeStage(host,o){
 /* ---------- Bühne 1: Reiter ---------- */
 let cycle=true,tabI=0,cycTm=0,visible1=false;
 const stage1=makeStage($("#stage1"),{tabs:true,
-  onEnd(){clearTimeout(cycTm);if(cycle&&visible1)cycTm=setTimeout(()=>loadTab((tabI+1)%B.length,true),2600);},
+  onEnd(){if(touring)tourDone++;clearTimeout(cycTm);if(cycle&&visible1)cycTm=setTimeout(()=>loadTab((tabI+1)%B.length,true),2600);},
   onPause(){cycle=false;}});
 const tabsEl=stage1.q(".tabs");
 tabsEl.innerHTML=B.map((b,i)=>`<button type="button" class="tab" role="tab" data-t="${i}" style="--c:${b.c}"><span class="tn">${esc(b.n)}</span><span class="tc">${b.kids.length} Wächter · Ablauf ansehen</span></button>`).join("");
@@ -1059,14 +1064,15 @@ tabsEl.addEventListener("click",e=>{const t=e.target.closest(".tab");if(!t)retur
 setInterval(()=>{const on=tabsEl.querySelector(".tab.on");if(!on)return;const st=stage1.q(".ctl .ct").textContent.match(/(\d+) von (\d+)/);if(st)on.style.setProperty("--p",Math.round(100*(+st[1])/(+st[2]))+"%");},400);
 loadTab(0,false);
 new IntersectionObserver(es=>es.forEach(e=>{visible1=e.isIntersecting;if(visible1&&!RM&&cycle&&!stage1.playing&&$("#modal").hidden)stage1.play();if(!visible1&&stage1.playing)stage1.stop();}),{threshold:.45}).observe($("#stage1"));
-let touring=false,tourRaf=0,tourLast=0;const tourBtn=$("#tour");
+/* Rundgang: bei den Abläufen drei Bereiche abspielen, dann weiter */
+let touring=false,tourRaf=0,tourLast=0,tourDone=0;const TOUR_BEREICHE=3,tourBtn=$("#tour");
 function tourStop(){if(!touring)return;touring=false;cancelAnimationFrame(tourRaf);tourBtn.textContent="▶ Rundgang";}
 function tourStep(now){if(!touring)return;const dt=Math.min(.05,(now-(tourLast||now))/1000);tourLast=now;
   const ab=$("#s-ablaeufe"),r=ab.getBoundingClientRect();
-  if(r.top<=90&&r.top>-40&&stage1.playing){tourRaf=requestAnimationFrame(tourStep);return;}
+  if(r.top<=90&&r.top>-40&&(stage1.playing||(cycle&&tourDone>0&&tourDone<TOUR_BEREICHE))){tourRaf=requestAnimationFrame(tourStep);return;}
   const max=document.documentElement.scrollHeight-innerHeight;if(scrollY>=max-2){tourStop();return;}
   scrollBy(0,innerHeight*.22*dt);tourRaf=requestAnimationFrame(tourStep);}
-function tour(){if(touring){tourStop();return;}if(RM){$("#s-ablaeufe").scrollIntoView();loadTab(0,true);return;}
+function tour(){if(touring){tourStop();return;}if(window.KS&&KS.hint)KS.hint();tourDone=0;if(RM){$("#s-ablaeufe").scrollIntoView();loadTab(0,true);return;}
   touring=true;tourLast=0;tourBtn.textContent="❚❚ Rundgang anhalten";cycle=true;
   if(scrollY>document.documentElement.scrollHeight-innerHeight*1.5)scrollTo(0,0);
   let fed=false;const ab=$("#s-ablaeufe");new IntersectionObserver((es,ob)=>es.forEach(e=>{if(e.isIntersecting&&!fed){fed=true;ob.disconnect();loadTab(0,true);}}),{threshold:.5}).observe(ab);
@@ -1677,7 +1683,7 @@ function pad(){if(!ctx)return;const t=ctx.currentTime,want=on&&!rm();padOut.gain
 function setOn(v,save){on=v;btn.setAttribute("aria-pressed",v?"true":"false");btn.setAttribute("aria-label",v?"Ton ausschalten":"Ton einschalten");btn.title=v?"Ton aus":"Ton an";
   btn.querySelector(".tn-an").style.display=v?"":"none";btn.querySelector(".tn-aus").style.display=v?"none":"";
   if(save)try{localStorage.setItem(KEY,v?"1":"0");}catch(e){}
-  if(v){if(!ctx)init();ctx.resume();const t=ctx.currentTime;master.gain.cancelScheduledValues(t);master.gain.setTargetAtTime(.8,t,.4);}
+  if(v){if(typeof hintAus==="function")hintAus();if(!ctx)init();ctx.resume();const t=ctx.currentTime;master.gain.cancelScheduledValues(t);master.gain.setTargetAtTime(.8,t,.4);}
   else if(ctx){const t=ctx.currentTime;master.gain.cancelScheduledValues(t);master.gain.setTargetAtTime(0,t,.35);}
   pad();}
 /* ein Ton: Grundton mit leiser Obertonfärbung, weicher Anschlag, langes Ausklingen */
@@ -1688,11 +1694,29 @@ function bell(f,at,{dur=1.6,vol=.08,ratio=2,index=1.2,wet=.55,type="sine"}={}){i
   a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(vol,t+.006);a.gain.exponentialRampToValueAtTime(vol*.35,t+.18);a.gain.exponentialRampToValueAtTime(.0001,t+dur);
   c.connect(lp);lp.connect(a);const d=ctx.createGain();d.gain.value=1-wet*.5;a.connect(d);d.connect(dryBus);const w=ctx.createGain();w.gain.value=wet;a.connect(w);w.connect(revSend);
   c.start(t);m.start(t);c.stop(t+dur+.1);m.stop(t+dur+.1);}
+const Q=(f,at,v,d)=>bell(f,at,{dur:d||2.6,vol:v*rnd(.85,1.05),ratio:2,index:.5,wet:.7});
+let lastQ=-1;const QUITT=[
+  ()=>{const t=rnd(.18,.24);[880,739.99,587.33].forEach((f,i)=>Q(f,i*t,.03*(1-i*.1)));},   /* sanft fallend */
+  ()=>{Q(587.33,0,.026,3);Q(880,.02,.02,3);},                                            /* weiche Quinte, zugleich */
+  ()=>{Q(739.99,0,.028);Q(987.77,rnd(.2,.28),.022);},                                     /* zwei Töne, Frage-Antwort */
+  ()=>{Q(880,0,.026);Q(1174.66,.16,.018,2);Q(739.99,.34,.022);},                          /* auf und zurück */
+  ()=>{Q(659.25,0,.024,3);Q(987.77,0,.014,3);Q(1318.51,rnd(.25,.35),.009,1.8);},          /* Klang mit hellem Nachschlag */
+  ()=>{const t=rnd(.1,.13);[587.33,739.99,880].forEach((f,i)=>Q(f,i*t,.028*(1-i*.1)));}    /* kurz steigend (ohne Oktave) */
+];
 window.KS={
   open(){bell(587.33,0,{dur:1.3,vol:.07,ratio:3,index:.4,wet:.5});bell(880,.045,{dur:1.1,vol:.03,ratio:2,index:.3,wet:.6});},
   tick(){bell(1174.66,0,{dur:.35,vol:.018,ratio:2,index:.2,wet:.35});},
-  done(){const n=performance.now();if(n-lastDone<1800)return;lastDone=n;[587.33,739.99,880,1174.66].forEach((f,i)=>bell(f,i*.11,{dur:2.8,vol:.034*(1-i*.08),ratio:2,index:.6,wet:.7}));bell(293.66,0,{dur:3.2,vol:.018,ratio:1,index:.1,wet:.75});}
+  /* Quittung: wechselnde Varianten aus der D-Pentatonik, nie zweimal dieselbe hintereinander */
+  done(){const n=performance.now();if(n-lastDone<1800)return;lastDone=n;
+    const wahl=QUITT.map((q,i)=>i).filter(i=>i!==lastQ);lastQ=pick(wahl);QUITT[lastQ]();},
+  /* leiser Hinweis beim Rundgang: nur bei Ton aus, einmal je Besuch, verschwindet von selbst */
+  hint(){if(on||hinted)return;hinted=true;
+    hintTm.push(setTimeout(()=>{if(on)return;hintEl.classList.add("on");if(!rm()){btn.classList.remove("ring");void btn.offsetWidth;btn.classList.add("ring");}},1500));
+    hintTm.push(setTimeout(hintAus,7000));}
 };
+let hinted=false,hintTm=[];const hintEl=document.getElementById("tonhint");
+function hintAus(){hintTm.forEach(clearTimeout);hintTm=[];if(hintEl)hintEl.classList.remove("on");btn.classList.remove("ring");}
+if(!hintEl)window.KS.hint=()=>{};
 btn.addEventListener("click",()=>{armed=false;setOn(!on,true);if(on)setTimeout(()=>KS.open(),120);});
 let saved="0";try{saved=localStorage.getItem(KEY)||"0";}catch(e){}
 if(saved==="1"){btn.setAttribute("aria-pressed","true");btn.querySelector(".tn-an").style.display="";btn.querySelector(".tn-aus").style.display="none";armed=true;
