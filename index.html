@@ -402,7 +402,7 @@ footer .dev{justify-content:flex-start;gap:14px;margin-top:22px;opacity:.42;font
   <a href="#s-galaxie" data-r="s-galaxie"><span>Galaxie</span><i></i></a>
   <a href="#s-eingang" data-r="s-eingang"><span>Eingang</span><i></i></a>
   <a href="#s-fristen" data-r="s-fristen"><span>Fristen</span><i></i></a>
-  <a href="#s-netz" data-r="s-netz"><span>Netz</span><i></i></a>
+  <a href="#s-netz" data-r="s-netz"><span>Verjährung</span><i></i></a>
   <a href="#s-explorer" data-r="s-explorer"><span>Explorer</span><i></i></a>
   <a href="#s-ablaeufe" data-r="s-ablaeufe"><span>Abläufe</span><i></i></a>
   <a href="#s-grundsaetze" data-r="s-grundsaetze"><span>Grundsätze</span><i></i></a>
@@ -472,7 +472,7 @@ footer .dev{justify-content:flex-start;gap:14px;margin-top:22px;opacity:.42;font
         <li><b>Verjährung im Blick</b><span>Montags eine Übersicht nach Restzeit. Grün erst, wenn bezahlt und zugestellt ist.</span></li>
       </ol>
     </div>
-    <div class="vis"><svg id="sv3" viewBox="30 50 590 420" role="img" aria-label="Kette aus Klage, Vorschuss, Zustellung, Sachstandsanfrage und Verjährungsübersicht"></svg></div>
+    <div class="vis"><svg id="sv3" viewBox="30 50 590 420" role="img" aria-label="Kette aus Klage, Vorschuss, Zustellung und Sachstandsanfrage bis zur gesicherten Hemmung der Verjährung"></svg></div>
   </div>
 </section>
 
@@ -562,6 +562,7 @@ const K={
  mensch:{c:"#ff8a4d",l:"Mensch entscheidet",p:"M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M4 21a8 8 0 0 1 16 0"},
  alarm:{c:"#ff5d4f",l:"Alarm",p:"M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z M10 21h4"},
  uhr:{c:"#e4d6bb",l:"Zeitplan",p:"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M12 7v5l3 2"},
+ schild:{c:"#a8c8b0",l:"Gesichert",p:"M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z M9 12l2 2 4-4.5"},
  ok:{c:"#a8c8b0",l:"Erledigt",p:"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M8 12l3 3 5-6"},
  handy:{c:"#d9ccc2",l:"Handy",p:"M8 2h8a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z M11 18h2"},
  link:{c:"#c6d0da",l:"Link",p:"M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1 M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"},
@@ -1338,7 +1339,7 @@ const sv2=$("#sv2");
 
 /* ---------- Szene 3: Verjährungskette ---------- */
 const sv3=$("#sv3");
-(function(){const N=[["doc","Klage",90,395,"#ddd5c6"],["uhr","Vorschuss",190,250,"#e4d6bb"],["code","Zustellung",330,170,"#cdd7e2"],["doc","Sachstand",470,215,"#ddd5c6"],["alarm","Verjährung",560,350,"#ff5d4f"]];
+(function(){const N=[["doc","Klage",90,395,"#ddd5c6"],["uhr","Vorschuss",190,250,"#e4d6bb"],["code","Zustellung",330,170,"#cdd7e2"],["doc","Sachstand",470,215,"#ddd5c6"],["schild","Gesichert",560,350,"#a8c8b0"]];
   let seed=3;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
   let belt="";for(let i=0;i<110;i++){const a=rnd()*Math.PI*2,r=250+rnd()*70;const s=rnd()*3.2+.6;belt+=`<ellipse cx="${(r*Math.cos(a)).toFixed(1)}" cy="${(r*Math.sin(a)).toFixed(1)}" rx="${s.toFixed(1)}" ry="${(s*.8).toFixed(1)}" fill="rgba(${rnd()>.5?"200,180,160":"150,160,190"},${(rnd()*.5+.2).toFixed(2)})"/>`;}
   let h=`<g transform="translate(320 300) scale(1 .42)"><g class="belt">${belt}</g></g><ellipse class="shield" cx="325" cy="285" rx="300" ry="190"/>`;
