@@ -569,7 +569,7 @@ html.light .s1z .fxh{fill:var(--acc)}
     <div class="in" id="heroIn">
       <div class="eye">Legal-KI · Automatik · Anwaltskanzlei</div>
       <h1 id="h1">Die Kanzlei, die <em>niemals</em> schläft</h1>
-      <p class="lead">Digitale Wächter lesen jeden Eingang, rechnen jede Frist nach und schlagen Alarm, bevor etwas liegen bleibt. Die Automatik bereitet vor. Entschieden und versandt wird von Menschen.</p>
+      <p class="lead">Digitale Wächter lesen jeden Eingang, rechnen jede Frist nach und schlagen Alarm, bevor etwas liegen bleibt. Agentische Erledigung von Kanzleiaufgaben rund um die Uhr. Qualität durch integrierte Entwicklung, Iterationen und Optimierung im Anwaltsalltag. Die Automatik bereitet vor. Entschieden und versandt wird von Menschen.</p>
       <div class="cta"><a class="btn pri" href="#s-eingang">Reise beginnen</a><a class="btn" href="#s-explorer">Explorer öffnen</a></div>
     </div>
     <div class="cue"><span>Scrollen</span><i></i></div>
@@ -971,9 +971,10 @@ const B=[
   ["doc","Ein Entwurf","Genau ein Textentwurf liegt verknüpft in der Akte, ohne Versand."]]}
 ]},
 {id:"akte",n:"Akte und Schriftsätze",c:"var(--La0b59c,#a0b59c)",show:"anlagen",t:"Ordnung in der Akte, Anlagen auf Knopfdruck und Legal-KI-Assistenten für Schriftsätze.",k:[
- {id:"anlagen",n:"Anlagen erstellen",s:"e",t:"Aus dem Anlagenblock eines Schriftsatzes entstehen die Anlagen als fertige, richtig benannte PDFs im eigenen Anlagenordner.",f:[
+ {id:"anlagen",n:"Anlagen erstellen",s:"e",t:"Aus dem Anlagenblock eines Schriftsatzes entstehen die Anlagen als fertige, richtig benannte PDFs im eigenen Anlagenordner, auch aus größeren Dokumenten.",f:[
   ["doc","Anlagenblock","Der Schriftsatz nennt die Anlagen K 1, K 2 und so weiter."],
   ["ki","Dokumente finden","Die passenden Dokumente werden in Akte, Mails und Bildern gesucht."],
+  ["code","Seiten ausschneiden","Steckt eine Anlage in einem größeren Dokument, etwa einer Verwaltungsakte, werden genau ihre Seiten ausgeschnitten. Ist der Seitenbereich nicht sicher, wird nichts geschnitten, sondern ein Hinweis zur Prüfung gesetzt."],
   ["akte","Unterordner","Die Anlagen liegen in einem Unterordner im Ordner „Korrespondenz Gericht“. Fehlt er, legt die Automatik ihn selbst an."],
    ["doc","Benennung","Jede Datei trägt die Bezeichnung aus dem Schriftsatz, etwa Anlage_K_1.pdf."],
   ["mensch","Einreichen","Der Anwalt prüft und reicht ein."]]},
@@ -1127,7 +1128,7 @@ function makeStage(host,o){
       for(let i=0;i<n-1;i++){if(ang[i]!=null&&ang[i+1]!=null){const a1=acc[i],a2=acc[i+1];const [x1,y1]=P(a1),[x2,y2]=P(a2);ed.push(`M${x1} ${y1}A${R} ${R} 0 ${a2-a1>180?1:0} 1 ${x2} ${y2}`);}
         else{const [x1,y1]=ang[i]!=null?P(ang[i]):pts[i];ed.push(`M${x1} ${y1}L${pts[i+1][0]} ${pts[i+1][1]}`);}}
       hand=`<g class="hand" style="transform-origin:${cx}px ${cy}px;transform-box:view-box;transition:transform .95s cubic-bezier(.6,0,.3,1)"><line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy-96}"/><circle cx="${cx}" cy="${cy}" r="6"/></g>`;}
-    else if(kind==="sammeln"){vw=720;vh=330;const x0=300;pts=f.map((s,i)=>[n===1?500:x0+i*(660-x0)/(n-1),165]);const S=F.s,m=S.length;
+    else if(kind==="sammeln"){vw=720;vh=330;const x0=n>=6?240:300;pts=f.map((s,i)=>[n===1?500:x0+i*(660-x0)/(n-1),165]);const S=F.s,m=S.length;
       S.forEach((t,j)=>{const y=m===1?165:Math.round(40+j*(250/(m-1)));const d=H(150,y,pts[0][0],pts[0][1]);
         bot+=`<path class="eb2" d="${d}"/><path class="eo gh" data-g="${j}" d="${d}" stroke="${K[f[0][0]].c}"/>`;
         top+=`<g class="src" data-g="${j}" style="--k:${K[f[0][0]].c}" transform="translate(84 ${y})"><rect x="-66" y="-15" width="132" height="30" rx="15"/><text text-anchor="middle" y="4.5">${esc(t)}</text></g>`;});
