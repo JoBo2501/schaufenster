@@ -75,6 +75,7 @@ nav .links a:hover{opacity:1;background:var(--card)}
 .btn.ico{width:46px;padding:0}.btn.ico[aria-pressed=true]{background:var(--ink);color:#0b0d16}
 .btn.pri{background:var(--acc);border-color:var(--acc);color:#1a0b03;font-weight:600}
 .btn.pri:hover{background:#ff8b4d;box-shadow:0 0 0 6px rgba(255,122,53,.16),0 10px 40px -8px rgba(255,122,53,.6)}
+@media(max-width:430px){nav{gap:8px}nav .btn.ico{width:40px;min-height:40px}#tour{padding:0 14px;min-height:40px}}
 @media(max-width:860px){nav .links{display:none}nav{padding:10px 14px}.brand{letter-spacing:.01em}}
 
 /* Kapitelleiste */
@@ -394,6 +395,7 @@ footer .dev{justify-content:flex-start;gap:14px;margin-top:22px;opacity:.42;font
   <a class="brand" href="#s-galaxie"><i></i>Kanzlei-Automatik</a>
   <span class="links"><a href="#s-eingang">Die Reise</a><a href="#s-explorer">Explorer</a><a href="#s-ablaeufe">Abläufe</a><a href="#s-grundsaetze">Grundsätze</a><a href="#s-geheimnis">Verschwiegenheit</a></span>
   <button class="btn ico" id="pause" type="button" aria-pressed="false" aria-label="Bewegung anhalten"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+  <button class="btn ico" id="ton" type="button" hidden aria-pressed="false" aria-label="Ton einschalten" title="Ton an"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="tn-an" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" style="display:none"/><path class="tn-aus" d="M17 9.5l5 5M22 9.5l-5 5"/></svg></button>
   <button class="btn ico" id="vollbild" type="button" hidden aria-pressed="false" aria-label="Vollbild" title="Vollbild"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="vb-auf" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="vb-zu" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5" style="display:none"/></svg></button>
   <button class="btn pri" id="tour" type="button">▶ Rundgang</button>
 </nav>
@@ -1005,7 +1007,7 @@ function makeStage(host,o){
       if(ty==="branch")gt.push(setTimeout(()=>ghost(svg.querySelector('.eo.gh[data-g="b"]'),CARRY[it.f[at][0]],()=>svg.querySelector(".side").classList.add("lit2")),500));
       if(ty==="src"){svg.querySelectorAll(".src").forEach((s,j)=>gt.push(setTimeout(()=>{s.classList.add("on");ghost(svg.querySelector(`.eo.gh[data-g="${j}"]`),"mail");},150+j*160)));}
       if(ty==="loop")gt.push(setTimeout(()=>ghost(svg.querySelector('.eo.gh[data-g="l"]'),CARRY[it.f[at][0]],()=>{const tt=tiles[X.to];tt.classList.add("again");gt.push(setTimeout(()=>tt.classList.remove("again"),1700));}),700));});}
-  function go(i){idx=i;
+  function go(i,u){idx=i;if((playing||u)&&window.KS)KS.tick();
     tiles.forEach((t,j)=>{t.classList.toggle("lit",j===i);t.classList.toggle("done",j<i);});
     edges.forEach((e,j)=>{e.style.transition="none";e.style.strokeDashoffset=j<i?0:e._l;});
     svg.querySelectorAll(".rim").forEach(r=>r.classList.toggle("on",+r.dataset.m<=i));
@@ -1029,14 +1031,14 @@ function makeStage(host,o){
     raf=requestAnimationFrame(stepF);}
   function play(){if(!it)return;if(ended){ended=false;go(0);}playing=true;nxb.classList.remove("on");upd();schedule();}
   function stop(){playing=false;clearTimeout(tm);cancelAnimationFrame(raf);if(dot)dot.setAttribute("opacity",0);if(it)upd();}
-  function finish(){playing=false;ended=true;tiles.forEach(t=>{t.classList.remove("lit");t.classList.add("done");});[...bar.children].forEach(b=>b.className="d");upd();nxb.classList.add("on");if(o.onEnd)o.onEnd();}
+  function finish(q){if(!q&&window.KS)KS.done();playing=false;ended=true;tiles.forEach(t=>{t.classList.remove("lit");t.classList.add("done");});[...bar.children].forEach(b=>b.className="d");upd();nxb.classList.add("on");if(o.onEnd)o.onEnd();}
   pp.addEventListener("click",()=>{if(playing){stop();if(o.onPause)o.onPause();}else play();});
   q(".rs").addEventListener("click",()=>{stop();ended=false;go(0);play();});
-  q(".fw").addEventListener("click",()=>{const was=playing;stop();if(idx<it.f.length-1){go(idx+1);if(was){playing=true;upd();schedule();}}else finish();});
-  ol.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const was=playing;stop();ended=false;nxb.classList.remove("on");go(+b.dataset.i);if(was){playing=true;upd();schedule();}});
-  svg.addEventListener("click",e=>{const t=e.target.closest(".tl[data-i]");if(!t)return;const was=playing;stop();ended=false;go(+t.dataset.i);if(was){playing=true;upd();schedule();}});
+  q(".fw").addEventListener("click",()=>{const was=playing;stop();if(idx<it.f.length-1){go(idx+1,1);if(was){playing=true;upd();schedule();}}else finish();});
+  ol.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const was=playing;stop();ended=false;nxb.classList.remove("on");go(+b.dataset.i,1);if(was){playing=true;upd();schedule();}});
+  svg.addEventListener("click",e=>{const t=e.target.closest(".tl[data-i]");if(!t)return;const was=playing;stop();ended=false;go(+t.dataset.i,1);if(was){playing=true;upd();schedule();}});
   nxb.addEventListener("click",e=>{const b=e.target.closest("button");if(b)it.nx[+b.dataset.n].fn();});
-  const ro=new ResizeObserver(()=>{if(!it)return;const W=cv.clientWidth;if((W<540)!==vert){const was=playing;stop();draw();go(ended?it.f.length-1:idx);if(ended)finish();else if(was){playing=true;upd();schedule();}}});
+  const ro=new ResizeObserver(()=>{if(!it)return;const W=cv.clientWidth;if((W<540)!==vert){const was=playing;stop();draw();go(ended?it.f.length-1:idx);if(ended)finish(1);else if(was){playing=true;upd();schedule();}}});
   ro.observe(cv);
   return {load,play,stop,get playing(){return playing},q};
 }
@@ -1081,7 +1083,7 @@ rmsw.addEventListener("change",()=>{RM=rmsw.checked;try{localStorage.setItem("ka
 /* ---------- Bühne 2: Fenster ---------- */
 const modal=$("#modal");
 const stage2=makeStage($("#stage2"),{});
-function playNode(nd){if(stage1.playing){stage1.stop();}cycle=false;modal.hidden=false;document.body.style.overflow="hidden";stage2.load(itemFor(nd),true);$("#mx").focus();}
+function playNode(nd){if(window.KS)KS.open();if(stage1.playing){stage1.stop();}cycle=false;modal.hidden=false;document.body.style.overflow="hidden";stage2.load(itemFor(nd),true);$("#mx").focus();}
 function closeModal(){stage2.stop();modal.hidden=true;document.body.style.overflow="";}
 $("#mx").addEventListener("click",closeModal);
 modal.addEventListener("click",e=>{if(e.target===modal)closeModal();});
@@ -1250,7 +1252,7 @@ function setLevel(L){exp.clear();exp.add("root");if(L>=2)B.forEach(b=>exp.add(b.
 function anchorTo(d,fn){const sx=cam.x+cam.s*d.tx,sy=cam.y+cam.s*d.ty;fn();layout();animate({s:cam.s,x:sx-cam.s*d.tx,y:sy-cam.s*d.ty});}
 function collapse(d){exp.delete(d.id);d.kids.forEach(collapse);}
 function reveal(d){let p=d.par;while(p){exp.add(p.id);p=p.par;}}
-function select(d){sel=d;ALL.forEach(x=>x.el.classList.toggle("sel",x===d));showInfo(d);}
+function select(d){sel=d;if(window.KS)KS.open();ALL.forEach(x=>x.el.classList.toggle("sel",x===d));showInfo(d);}
 world.addEventListener("click",e=>{const n=e.target.closest(".n");if(!n)return;const d=MAP[n.dataset.id];
   if(e.target.closest(".np")){playNode(d);return;}
   if(d.kids.length&&d.depth>0){anchorTo(d,()=>{if(exp.has(d.id))collapse(d);else exp.add(d.id);});mm.querySelectorAll(".seg button").forEach(x=>x.classList.remove("on"));}
@@ -1355,7 +1357,7 @@ const sv3=$("#sv3");
     ons.forEach((e,i)=>{const q=clamp(f-i);e.style.strokeDashoffset=e._l*(1-q);fls[i].classList.toggle("on",q>=1);});
     nds.forEach((n,i)=>{n.classList.toggle("lit",i<=k);n.classList.toggle("now",i===k);});
     lt.setAttribute("opacity",k>=3?1:0);lp.style.opacity=k>=3?1:.15;
-    lis.forEach((li,i)=>li.className=i===k?"on":i<k?"done":"");sv3.classList.toggle("done-all",p>.92);};})();
+    lis.forEach((li,i)=>li.className=i===k?"on":i<k?"done":"");{const w3=p>.92;if(w3&&!sv3.classList.contains("done-all")&&window.KS)KS.done();sv3.classList.toggle("done-all",w3);}};})();
 
 /* ---------- Scrollsteuerung ---------- */
 const scenes=[...document.querySelectorAll(".scene")].map(s=>({el:s,svg:s.querySelector(".vis svg")}));
@@ -1612,6 +1614,69 @@ let GL3D=false;
   }catch(x){b.hidden=true}
  });
  d.addEventListener("fullscreenchange",zeig);d.addEventListener("webkitfullscreenchange",zeig);
+})();
+</script>
+<script>
+/* ---------- Klang (aus bis zum Klick, im Browser erzeugt, keine Dateien) ---------- */
+(function(){
+const AC=window.AudioContext||window.webkitAudioContext,btn=document.getElementById("ton");
+if(!AC||!btn)return;btn.hidden=false;
+let ctx=null,master,dryBus,revSend,padOut,padFilt,chordTm=0,on=false,lastDone=0,armed=false;
+const KEY="ka-ton",rmBox=document.getElementById("rmsw");
+const rm=()=>(rmBox&&rmBox.checked)||document.documentElement.classList.contains("rm");
+/* Raumhall: weiches, dunkler werdendes Nachklingen, stereo */
+function impulse(sec){const n=Math.floor(ctx.sampleRate*sec),b=ctx.createBuffer(2,n,ctx.sampleRate);
+  for(let c=0;c<2;c++){const d=b.getChannelData(c);let lp=0;for(let i=0;i<n;i++){const t=i/n,k=.35+.6*t;lp=lp*k+(Math.random()*2-1)*(1-k);d[i]=lp*Math.pow(1-t,3.2)*(i<ctx.sampleRate*.012?i/(ctx.sampleRate*.012):1);}}
+  return b;}
+function init(){ctx=new AC();
+  const comp=ctx.createDynamicsCompressor();comp.threshold.value=-20;comp.knee.value=18;comp.ratio.value=3;comp.attack.value=.01;comp.release.value=.3;
+  master=ctx.createGain();master.gain.value=0;master.connect(comp);comp.connect(ctx.destination);
+  const top=ctx.createBiquadFilter();top.type="lowpass";top.frequency.value=7000;top.Q.value=.5;top.connect(master);
+  dryBus=ctx.createGain();dryBus.gain.value=1;dryBus.connect(top);
+  const rev=ctx.createConvolver();rev.buffer=impulse(4.2);const wet=ctx.createGain();wet.gain.value=.55;rev.connect(wet);wet.connect(top);
+  revSend=ctx.createGain();revSend.gain.value=1;revSend.connect(rev);
+  /* Klangteppich: Zen – reine Sinustöne, kein Gleiten, kein Wabern, nichts Tiefes */
+  padFilt=ctx.createBiquadFilter();padFilt.type="lowpass";padFilt.frequency.value=1800;padFilt.Q.value=.3;
+  padOut=ctx.createGain();padOut.gain.value=0;padFilt.connect(padOut);
+  const pd=ctx.createGain();pd.gain.value=.5;padOut.connect(pd);pd.connect(dryBus);
+  const ps=ctx.createGain();ps.gain.value=.8;padOut.connect(ps);ps.connect(revSend);
+  document.addEventListener("visibilitychange",()=>{if(!ctx)return;if(document.hidden)ctx.suspend();else if(on)ctx.resume();});
+  if(rmBox)rmBox.addEventListener("change",pad);}
+/* Zen: Stille, nur selten eine einzelne, leise Klangschale (alle 30–50 s), kein Grundklang */
+const BOWL=[587.33,659.25,739.99,880,987.77,440,493.88];
+let padRun=false;
+function schale(f,pan){const t=ctx.currentTime+.05,pn=ctx.createStereoPanner?ctx.createStereoPanner():null,out=ctx.createGain();out.gain.value=1;
+  if(pn){pn.pan.value=pan;out.connect(pn);pn.connect(padFilt);}else out.connect(padFilt);
+  [[1,.02,8],[2,.003,4]].forEach(([r,v,d])=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type="sine";o.frequency.value=f*r;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.04);g.gain.exponentialRampToValueAtTime(.00001,t+d);o.connect(g);g.connect(out);o.start(t);o.stop(t+d+.1);});}
+function cycle(){clearTimeout(chordTm);if(!ctx||!padRun)return;schale(BOWL[Math.floor(Math.random()*BOWL.length)],(Math.random()-.5)*.7);
+  chordTm=setTimeout(cycle,30000+Math.random()*20000);}
+function pad(){if(!ctx)return;const t=ctx.currentTime,want=on&&!rm();padOut.gain.cancelScheduledValues(t);padOut.gain.setTargetAtTime(want?1:0,t,want?2.5:.8);
+  if(want&&!padRun){padRun=true;chordTm=setTimeout(cycle,4000);}else if(!want&&padRun){padRun=false;clearTimeout(chordTm);}}
+function setOn(v,save){on=v;btn.setAttribute("aria-pressed",v?"true":"false");btn.setAttribute("aria-label",v?"Ton ausschalten":"Ton einschalten");btn.title=v?"Ton aus":"Ton an";
+  btn.querySelector(".tn-an").style.display=v?"":"none";btn.querySelector(".tn-aus").style.display=v?"none":"";
+  if(save)try{localStorage.setItem(KEY,v?"1":"0");}catch(e){}
+  if(v){if(!ctx)init();ctx.resume();const t=ctx.currentTime;master.gain.cancelScheduledValues(t);master.gain.setTargetAtTime(.8,t,.4);}
+  else if(ctx){const t=ctx.currentTime;master.gain.cancelScheduledValues(t);master.gain.setTargetAtTime(0,t,.35);}
+  pad();}
+/* ein Ton: Grundton mit leiser Obertonfärbung, weicher Anschlag, langes Ausklingen */
+function bell(f,at,{dur=1.6,vol=.08,ratio=2,index=1.2,wet=.55,type="sine"}={}){if(!ctx||!on)return;
+  const t=ctx.currentTime+at,c=ctx.createOscillator(),m=ctx.createOscillator(),mg=ctx.createGain(),a=ctx.createGain(),lp=ctx.createBiquadFilter();
+  c.type=type;c.frequency.value=f;m.frequency.value=f*ratio;mg.gain.setValueAtTime(f*index,t);mg.gain.exponentialRampToValueAtTime(f*.02,t+dur*.6);
+  m.connect(mg);mg.connect(c.frequency);lp.type="lowpass";lp.frequency.value=Math.min(5200,f*5);lp.Q.value=.3;
+  a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(vol,t+.006);a.gain.exponentialRampToValueAtTime(vol*.35,t+.18);a.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  c.connect(lp);lp.connect(a);const d=ctx.createGain();d.gain.value=1-wet*.5;a.connect(d);d.connect(dryBus);const w=ctx.createGain();w.gain.value=wet;a.connect(w);w.connect(revSend);
+  c.start(t);m.start(t);c.stop(t+dur+.1);m.stop(t+dur+.1);}
+window.KS={
+  open(){bell(587.33,0,{dur:1.3,vol:.07,ratio:3,index:.4,wet:.5});bell(880,.045,{dur:1.1,vol:.03,ratio:2,index:.3,wet:.6});},
+  tick(){bell(1174.66,0,{dur:.35,vol:.018,ratio:2,index:.2,wet:.35});},
+  done(){const n=performance.now();if(n-lastDone<1800)return;lastDone=n;[587.33,739.99,880,1174.66].forEach((f,i)=>bell(f,i*.12,{dur:2.6,vol:.05,ratio:2,index:.9,wet:.65}));bell(293.66,0,{dur:3,vol:.03,ratio:1,index:.15,wet:.7});}
+};
+btn.addEventListener("click",()=>{armed=false;setOn(!on,true);if(on)setTimeout(()=>KS.open(),120);});
+let saved="0";try{saved=localStorage.getItem(KEY)||"0";}catch(e){}
+if(saved==="1"){btn.setAttribute("aria-pressed","true");btn.querySelector(".tn-an").style.display="";btn.querySelector(".tn-aus").style.display="none";armed=true;
+  const go=e=>{if(!armed||e.target.closest("#ton"))return;armed=false;["pointerdown","keydown","touchstart"].forEach(k=>removeEventListener(k,go,true));setOn(true,false);};
+  ["pointerdown","keydown","touchstart"].forEach(k=>addEventListener(k,go,true));}
 })();
 </script>
 </body>
