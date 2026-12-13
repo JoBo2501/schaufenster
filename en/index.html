@@ -507,6 +507,23 @@ html.light .modal{background:rgba(236,230,219,.74)}
 html.light .mx{color:#f3eee5}
 html.light.gl3d .pln{fill:#3d1f0b}
 
+
+/* Szene 1: Abzweige je nach Inhalt */
+#s1x .fx{opacity:0}
+#s1x .fxl{fill:none;stroke:rgba(216,211,228,.32);stroke-width:1.2}
+#s1x .fxh{fill:var(--Ld8d3e4,#d8d3e4);opacity:0;transition:opacity .4s}
+#s1x.on .fxh{opacity:.9}
+#s1x .fxk{font:italic 15px var(--serif);fill:var(--dim);opacity:0;transition:opacity .5s}
+#s1x.on .fxk{opacity:1}
+#s1x .fxr{fill:rgba(15,20,38,.82);stroke:rgba(216,211,228,.3);stroke-width:1;transition:stroke .4s}
+#s1x .fx.now .fxr{stroke:var(--acc)}
+#s1x .fxt{font:500 12.5px var(--m);letter-spacing:.01em}
+#s1x .fxa{fill:var(--dim)}#s1x .fxp{fill:var(--dim);opacity:.7}#s1x .fxb{fill:var(--ink)}
+@media (max-width:640px){#s1x .fx:nth-of-type(n+6){display:none}#s1x .fxt{font-size:14.5px}#s1x .fxk{font-size:17px}}
+html.light #s1x .fxl{stroke:rgba(21,27,45,.26)}
+html.light #s1x .fxr{fill:rgba(255,253,249,.92);stroke:rgba(21,27,45,.22)}
+html.light #s1x .fx.now .fxr{stroke:var(--acc)}
+html.light #s1x .fxh{fill:var(--acc)}
 </style>
 </head>
 <body>
@@ -562,16 +579,16 @@ html.light.gl3d .pln{fill:#3d1f0b}
     <div class="tx">
       <span class="lbl">01 — Inbox Guardian</span>
       <h2>No detail gets lost</h2>
-      <p>A submission arrives via beA, the secure electronic mailbox every German lawyer must use. The Inbox Guardian receives it and sends out a whole team of helpers. By the time someone starts working on the matter, much is already prepared, the deadline calculation for instance.</p>
+      <p>A submission arrives via beA, the secure electronic mailbox every German lawyer must use. The Inbox Guardian receives it and, depending on the content, sends out a whole team of helpers: a costs review for costs, a notice of intention to defend for a new claim, a video request for a hearing. The deadline calculation is just one of them. By the time someone starts working on the matter, much is already prepared.</p>
       <ol class="ss">
         <li><b>Inbox Guardian</b><span>The opposing party's submission is filed in the practice management system. The guardian receives it and starts the helpers.</span></li>
-        <li><b>Legal AI reads along</b><span>A summary and candidate deadlines, each backed by a verbatim quotation. The file is given a meaningful name, always by the same criteria.</span></li>
+        <li><b>Legal AI reads along</b><span>A summary and candidate deadlines, each backed by a verbatim quotation. The file is given a meaningful name, always by the same criteria. Depending on the content, further helpers start, from the costs review to the update for the client.</span></li>
         <li><b>Code calculates the deadline</b><span>Fixed, tested program code applies ss. 187–188 German Civil Code and s. 222 Code of Civil Procedure. The Legal AI does no arithmetic.</span></li>
         <li><b>Deadline as a proposal</b><span>Deadline and advance reminder are entered provisionally, with a follow-up task. Nothing is entered without evidence.</span></li>
         <li><b>A person takes over</b><span>The legal secretary checks the proposal and confirms the deadline in the deadline diary. A deadline is never changed or deleted automatically.</span></li>
       </ol>
     </div>
-    <div class="vis"><svg id="sv1" viewBox="0 0 600 540" role="img" aria-label="A submission travels from the beA mailbox via the Legal AI and the deadline calculation into the firm"></svg></div>
+    <div class="vis"><svg id="sv1" viewBox="0 0 600 540" role="img" aria-label="A submission travels from the beA mailbox via the Legal AI and the deadline calculation into the firm; depending on the content, further helpers branch off, such as the costs review, the notice of intention to defend and the video request"></svg></div>
   </div>
 </section>
 
@@ -735,10 +752,12 @@ const B=[
    ["uhr","Five times a day","The guardian runs at intervals throughout the day."],
    ["code","Reconcile","Every incoming document is matched against the review runs."],
    ["alarm","Report a gap","A document without a review is reported at once, never silently skipped."]]},
-  {id:"scans",n:"Paper mail and scans",s:"e",t:"Scanned letters follow the same path as beA mail, so deadlines in paper mail are caught too.",f:[
+  {id:"scans",n:"Paper mail and scans",s:"e",t:"Scanned letters are matched to the right case file, filed under a meaningful name and then checked like beA mail, so deadlines and costs in paper mail are caught too.",f:[
    ["ein","Letter scanned","Paper mail is scanned on the office scanner."],
-   ["ki","Text recognition","The scan is made machine-readable and checked like a beA delivery."],
-   ["mensch","Task for the secretary","Deadlines and follow-up tasks go to the legal secretary for checking."]]},
+   ["ki","Find the case file","The scan is made machine-readable and the Legal AI reads the firm's case reference. It is only filed if a second piece of evidence matches, such as the court's case reference or a name."],
+   ["akte","Filed with a meaningful name","The scan is placed in the case file, with date, sender and type in the file name."],
+   ["code","Checked like beA mail","A file note, a deadline proposal and, depending on the content, further helpers such as the costs review. Court fee invoices go straight to the payment request."],
+   ["mensch","The secretary keeps watch","Unclear matches and deadlines running from service go to the legal secretary, as the date of service is not on the letter. Private mail stays with the lawyer."]]},
   {id:"az",n:"Court case references",s:"e",t:"Spots new or changed court case references and submits them for review.",f:[
    ["ein","Court mail","A letter bears a new or different case reference."],
    ["ki","Recognise","The reference is extracted and compared with the case file."],
@@ -950,10 +969,11 @@ const B=[
   ["doc","One draft","Exactly one draft, linked in the case file, without sending."]]}
 ]},
 {id:"akte",n:"Case files and submissions",c:"var(--La0b59c,#a0b59c)",show:"anlagen",t:"Order in the case file, exhibits at the push of a button and Legal AI assistants for submissions.",k:[
- {id:"anlagen",n:"Preparing exhibits",s:"e",t:"The exhibits listed in a submission are produced as finished PDFs.",f:[
+ {id:"anlagen",n:"Preparing exhibits",s:"e",t:"The exhibits listed in a submission are produced as finished, correctly named PDFs in their own exhibits folder.",f:[
   ["doc","List of exhibits","The submission lists the exhibits C 1, C 2 and so on."],
   ["ki","Find the documents","The matching documents are found in the case file, e-mails and images."],
-  ["akte","Exhibits as PDF","Each exhibit is ready as a correctly named PDF."],
+  ["akte","Subfolder","The exhibits are placed in a subfolder of the court correspondence folder. If it does not exist, the automation creates it."],
+   ["doc","Naming","Each file bears the designation used in the submission, such as C 1, C 2."],
   ["mensch","File","The lawyer checks and files."]]},
  {id:"sp",n:"Working folder per case",s:"e",t:"Each case file gets its own working folder; new documents are continuously mirrored as working copies.",f:[
   ["akte","New case file","A case file is opened."],
@@ -1457,10 +1477,10 @@ const sv1=$("#sv1");
   const gS=$("#s1s");ST1.forEach((s,i)=>{const pt=pth.getPointAtLength(L*s[2]);const right=i!==3&&i!==4;const g=document.createElementNS(SVGNS,"g");g.setAttribute("class","stn");g.style.setProperty("--k",s[3]);
     g.setAttribute("transform",`translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)})`);
     g.innerHTML=`<circle class="ring" r="22"/><circle class="b" r="20"/><g class="ic" transform="translate(-11 -11) scale(.9167)">${inner(s[0])}</g><text x="${right?36:-36}" y="5" text-anchor="${right?"start":"end"}">${s[1]}</text>`;gS.appendChild(g);});
-  const stn=[...gS.children],let1=$("#s1l"),lis=[...document.querySelectorAll("#s-eingang .ss li")];
+  const FX=[["Costs", "costs review"], ["Claim", "defence notice"], ["Hearing", "video request"], ["Judgment", "fees, payment"], ["Any filing", "client update"], ["Court fees", "payment request"], ["Expert report", "analysis"], ["Court ref.", "check"]];const HX=300,HY=118,PX=340;const gX=document.createElementNS(SVGNS,"g");gX.setAttribute("id","s1x");let hx=`<text class="fxk" x="${PX}" y="38">depending on content</text><circle class="fxh" cx="${HX}" cy="${HY}" r="3"/>`;FX.forEach((x,i)=>{const y=56+i*29;hx+=`<g class="fx" data-i="${i}"><path class="fxl" d="M${HX} ${HY}C${HX+26} ${HY} ${PX-26} ${y} ${PX} ${y}"/><rect class="fxr" x="${PX}" y="${y-11}" height="22" rx="11" width="10"/><text class="fxt" x="${PX+11}" y="${y+4.5}"><tspan class="fxa">${x[0]}</tspan><tspan class="fxp"> → </tspan><tspan class="fxb">${x[1]}</tspan></text></g>`;});gX.innerHTML=hx;sv1.insertBefore(gX,gS);const fxs=[...gX.querySelectorAll(".fx")];const fxFit=()=>fxs.forEach(g=>{const tx=g.querySelector(".fxt"),r=g.querySelector(".fxr");try{const w=tx.getComputedTextLength();if(w>0)r.setAttribute("width",(w+22).toFixed(1));}catch(e){}});fxFit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fxFit);addEventListener("resize",fxFit);fxs.forEach(g=>{const l=g.querySelector(".fxl"),n=l.getTotalLength();l.style.strokeDasharray=n;l.style.strokeDashoffset=n;g._n=n;});const stn=[...gS.children],let1=$("#s1l"),lis=[...document.querySelectorAll("#s-eingang .ss li")];
   sv1._u=p=>{const f=clamp(p/.86);pth.style.strokeDashoffset=L*(1-f);const pt=pth.getPointAtLength(L*f);const sc=.75+.55*f;
     const land=clamp((f-.9)/.1),lx=pt.x+(512-pt.x)*land,ly=pt.y-34*(1-land)+(470-pt.y)*land;let1.setAttribute("transform",`translate(${lx.toFixed(1)} ${ly.toFixed(1)}) scale(${(sc*(1-land*.8)).toFixed(3)})`);let1.style.opacity=f>.995?0:1;
-    let k=0;ST1.forEach((s,i)=>{if(f>=s[2]-.005)k=i;});
+    const fg=clamp((f-.27)/.25),nf=fxs.length;gX.classList.toggle("on",f>=.27);fxs.forEach((g,i)=>{const a=clamp(fg*nf-i);g.style.opacity=a.toFixed(3);g.querySelector(".fxl").style.strokeDashoffset=(g._n*(1-a)).toFixed(1);g.classList.toggle("now",a>0&&a<1);});let k=0;ST1.forEach((s,i)=>{if(f>=s[2]-.005)k=i;});
     stn.forEach((g,i)=>{g.classList.toggle("lit",i<=k);g.classList.toggle("now",i===k);});
     lis.forEach((li,i)=>li.className=i===k?"on":i<k?"done":"");{const w1=f>=.999;if(w1&&!sv1.classList.contains("done-all")&&window.KS)KS.done();sv1.classList.toggle("done-all",w1);}};})();
 
