@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script>try{(function(){var t=localStorage.getItem("ka-theme");if(t==="light"||(t!=="dark"&&matchMedia("(prefers-color-scheme: light)").matches))document.documentElement.classList.add("light");})();}catch(e){}</script>
 <title>Law Firm Automation</title>
 <meta name="claude:search" content="Interactive showcase of a law firm's automations as a journey through a galaxy: three scroll chapters (inbox, deadline clock, limitation chain), an explorer as orbit and tree linking all guardians, and animated workflows in five forms (chain, fork, loop, gather, daily clock). Section on confidentiality and data protection. English version.">
 <style>
@@ -398,6 +399,114 @@ footer .dev{justify-content:flex-start;gap:14px;margin-top:22px;opacity:.42;font
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#loader{display:none}.w>span{transform:none}}
 .rm *{animation:none!important;transition:none!important}.rm #grain{display:none}.paused *{animation-play-state:paused!important}
+/* ---------- Helle Ansicht: Elfenbein, Tinte, Kupfer ---------- */
+.th-mond{display:none}html.light .th-sonne{display:none}html.light .th-mond{display:block}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){animation:th-in .8s cubic-bezier(.16,.84,.24,1)}
+@keyframes th-in{from{clip-path:circle(0 at var(--tx,50%) var(--ty,0))}to{clip-path:circle(150vmax at var(--tx,50%) var(--ty,0))}}
+html.light{color-scheme:light;
+--bg:#f3eee5;--bg2:#ebe5d9;--ink:#151b2d;--mut:#4f5566;--dim:#666b79;
+--line:rgba(21,27,45,.13);--card:rgba(21,27,45,.035);--card2:#fbf8f2;--node:#fbf8f2;--lk:rgba(21,27,45,.22);
+--dot:rgba(21,27,45,.08);--acc:#a84b17;--acc2:#c47a45;--ok:#2c7149;--sh:0 1px 2px rgba(21,27,45,.12);
+--L8ea2cf:#3d5590;--L82adad:#2c6767;--Lc6a583:#875b2c;--L9ea8c0:#4d5878;--Lc98d84:#9a4034;--La0b59c:#46683f;--L8f98a6:#545d6d;
+--Le9e2d4:#555b6c;--Ld8d3e4:#5d5290;--Lcdd7e2:#3c5c7d;--Lbdb6a9:#6c604f;--Lddd5c6:#76664b;--Lc6d0da:#44607a;--Lff8a4d:#b0501a;
+--Lff5d4f:#b0342a;--Le4d6bb:#87672b;--La8c8b0:#2c7149;--Ld9ccc2:#765b4d;--Lbcc6d2:#4d6177;
+--L86c29b:#2c7149;--Ld8b46c:#94660f;--L9aa3b5:#5f6878}
+html.light .neb{background:
+ radial-gradient(42% 34% at 80% 14%,rgba(61,85,144,.10),transparent 70%),
+ radial-gradient(36% 30% at 10% 72%,rgba(168,75,23,.07),transparent 70%),
+ radial-gradient(50% 40% at 50% 110%,rgba(61,85,144,.08),transparent 70%),
+ linear-gradient(180deg,#f6f2ea,#f1ebe0 45%,#f3eee5)}
+html.light #gl,html.light #gal{filter:invert(1) hue-rotate(180deg) sepia(.55) saturate(1.6) contrast(.9);mix-blend-mode:multiply;opacity:.85}
+html.light #sky{filter:invert(1) hue-rotate(180deg);mix-blend-mode:multiply;opacity:.45}
+html.light .hero .in::before{content:"";position:absolute;inset:-60px -120px;z-index:-1;background:radial-gradient(closest-side,rgba(243,238,229,.85),rgba(243,238,229,.6) 60%,transparent);pointer-events:none}
+html.light #grain{opacity:.06;mix-blend-mode:multiply}
+html.light #loader{background:#f3eee5}
+html.light #cur{border-color:rgba(21,27,45,.42)}
+html.light #cur.big{background:rgba(168,75,23,.09)}
+html.light nav.sc{background:rgba(243,238,229,.8)}
+html.light .btn:hover{border-color:rgba(21,27,45,.35)}
+html.light .btn.ico[aria-pressed=true]{color:#f3eee5}
+html.light #tonhint{color:rgba(21,27,45,.62);text-shadow:none}
+html.light #ton.ring::after{border-color:rgba(21,27,45,.42)}
+html.light .btn.pri{color:#fff8f0}
+html.light .btn.pri:hover{background:#933f12;box-shadow:0 0 0 6px rgba(168,75,23,.12),0 10px 34px -10px rgba(168,75,23,.5)}
+html.light .rail a span{background:rgba(251,248,242,.92)}
+html.light .rail a i{background:rgba(21,27,45,.4)}
+html.light h1{text-shadow:none}
+html.light h1 em{color:#a84b17}
+html.light .hero .lead{color:#2c3243;text-shadow:none}
+html.light .ss li.done{color:#3a4052}
+html.light .s-base{stroke:rgba(21,27,45,.2)}
+html.light .s-trail,html.light .parc{filter:none}
+html.light .stn circle.b,html.light .mk circle.b{fill:#fbf8f2;stroke:rgba(21,27,45,.26)}
+html.light .stn.lit circle.b,html.light .mk.lit circle.b{fill:#fff}
+html.light .done-all .planet{filter:drop-shadow(0 0 24px rgba(168,75,23,.3))}
+html.light .dial{fill:rgba(251,248,242,.82);stroke:rgba(21,27,45,.22)}
+html.light .tick{stroke:rgba(21,27,45,.22)}html.light .tick.big{stroke:rgba(21,27,45,.55)}
+html.light .lnk,html.light .eb2{stroke:rgba(21,27,45,.14)}
+html.light .flow{stroke:#151b2d}
+html.light .shield{stroke:#2c7149}
+html.light .done-all .nn.lit circle.b{stroke:#2c7149}
+html.light .lpt,html.light .tl .qq{fill:#8a4316}
+html.light .seg{background:rgba(251,248,242,.88)}
+html.light .seg button.on{color:#f3eee5}
+html.light #xp{background:radial-gradient(60% 60% at 50% 50%,rgba(61,85,144,.07),transparent 70%),rgba(251,248,242,.55)}
+html.light #orb .stars{fill:rgba(21,27,45,.32)}
+html.light .oring{stroke:rgba(21,27,45,.15)}
+html.light .e0{stroke:rgba(21,27,45,.09)}
+html.light .sunt{fill:#fff8f0}
+html.light .tool circle.c{fill:#fbf8f2;stroke:rgba(21,27,45,.4)}
+html.light .tool text{fill:#2c3243;stroke:#f3eee5}
+html.light .tool .ic{color:#3a4052}
+html.light .hub text{fill:#151b2d;stroke:#f3eee5}
+html.light .moon .mc{stroke:#f3eee5}
+html.light .moon text{stroke:#f3eee5}
+html.light .ohint{background:rgba(251,248,242,.88)}
+html.light .n.open .nl em,html.light .np:hover,html.light .d0 .nl{color:#fff8f0}
+html.light .d3{background:rgba(251,248,242,.82)}
+html.light .zm button{background:rgba(251,248,242,.95)}
+html.light .info{background:rgba(251,248,242,.96);box-shadow:0 30px 60px -26px rgba(21,27,45,.3)}
+html.light .chip{color:#3a4052}
+html.light .info .cl button,html.light .nx button,html.light .ctl button{background:rgba(21,27,45,.03);color:#151b2d}
+html.light .ctl button.pp{background:var(--acc);color:#fff8f0}
+html.light .stage{background:rgba(251,248,242,.84);box-shadow:0 40px 80px -40px rgba(21,27,45,.3)}
+html.light .tabs{scrollbar-color:rgba(21,27,45,.25) transparent}
+html.light .tab{color:#3a4052;background:rgba(255,255,255,.45)}
+html.light .tab:hover{border-color:rgba(21,27,45,.3)}
+html.light .tab.on{border-color:rgba(21,27,45,.42);background:#fff}
+html.light .steps button{border-left-color:rgba(21,27,45,.14)}
+html.light .steps li.done button{color:#3a4052}
+html.light .steps li.on button{color:#151b2d;background:rgba(21,27,45,.04)}
+html.light .steps .sd{color:#4f5566}
+html.light .steps .sd.alt{color:#8a4316}
+html.light .cv{background-color:#fbf8f2;border-color:rgba(21,27,45,.1);background-image:radial-gradient(rgba(21,27,45,.08) 1px,transparent 1.3px)}
+html.light .fm{background:rgba(21,27,45,.04)}
+html.light .bar i{background:rgba(21,27,45,.1)}html.light .bar i.d{background:rgba(21,27,45,.7)}
+html.light .bar i.o{background:linear-gradient(90deg,rgba(21,27,45,.7) 50%,rgba(21,27,45,.1) 50%)}
+html.light .tl .bx{fill:#fffdf9;stroke:rgba(21,27,45,.2)}
+html.light .tl .ic{color:#8a8d97}
+html.light .tl .lb{fill:#666b79}
+html.light .tl.lit .bx,html.light .tl.done .bx,html.light .tl.side.lit2 .bx{fill:#fff}
+html.light .tl.lit .lb,html.light .tl.side.lit2 .lb{fill:#151b2d}html.light .tl.done .lb{fill:#3a4052}
+html.light .tl.lit .bx{filter:drop-shadow(0 6px 14px rgba(21,27,45,.16))}
+html.light .src rect,html.light .rim{fill:#fbf8f2;stroke:rgba(21,27,45,.24)}
+html.light .cn{stroke:rgba(21,27,45,.18)}
+html.light .card,html.light .bpan{background:linear-gradient(160deg,#fffdf9,#f6f1e7);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 24px 48px -32px rgba(21,27,45,.3)}
+html.light .card::after{background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(168,75,23,.07),transparent 45%)}
+html.light .card:hover{border-color:rgba(168,75,23,.38)}
+html.light .card .n2{color:#a84b17}
+html.light .beleg h3,html.light .bw b,html.light .bft button{color:#151b2d}
+html.light .brow.out .bw b{color:rgba(21,27,45,.45);text-decoration-color:#a3372c}
+html.light .bc{border-color:rgba(21,27,45,.22);color:#fff}
+html.light .bc.bja{background:#2c7149;border-color:#2c7149}html.light .bc.bnein{background:#a3372c;border-color:#a3372c}
+html.light .brow.ok .bres{color:#2c7149}html.light .brow.out .bres{color:#a3372c}
+html.light .fall{color:#2c3243}
+html.light .rmsw input{accent-color:#151b2d}
+html.light .modal{background:rgba(236,230,219,.74)}
+html.light .mx{color:#f3eee5}
+html.light.gl3d .pln{fill:#3d1f0b}
+
 </style>
 </head>
 <body>
@@ -417,6 +526,7 @@ footer .dev{justify-content:flex-start;gap:14px;margin-top:22px;opacity:.42;font
   <a class="brand" href="#s-galaxie"><i></i>Law Firm Automation</a>
   <span class="links"><a href="#s-eingang">The journey</a><a href="#s-explorer">Explorer</a><a href="#s-ablaeufe">Workflows</a><a href="#s-grundsaetze">Principles</a><a href="#s-geheimnis">Confidentiality</a></span>
   <a class="btn ico lang" href="../index.html" lang="de" hreflang="de" aria-label="Deutsche Fassung" title="Deutsch">DE</a>
+  <button class="btn ico" id="thema" type="button" aria-label="Light mode" title="Light" data-l="Light mode|Dark mode|Light|Dark"><svg class="th-sonne" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="th-mond" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
   <button class="btn ico" id="pause" type="button" aria-pressed="false" aria-label="Pause motion"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
   <button class="btn ico" id="ton" type="button" hidden aria-pressed="false" aria-label="Turn sound on" title="Sound on"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="tn-an" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" style="display:none"/><path class="tn-aus" d="M17 9.5l5 5M22 9.5l-5 5"/></svg><span id="tonhint" aria-hidden="true">best with sound</span></button>
   <button class="btn ico" id="vollbild" type="button" hidden aria-pressed="false" aria-label="Full screen" title="Full screen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="vb-auf" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="vb-zu" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5" style="display:none"/></svg></button>
@@ -590,27 +700,27 @@ footer .dev{justify-content:flex-start;gap:14px;margin-top:22px;opacity:.42;font
 document.documentElement.classList.add("js");
 /* ---------- Stationsarten ---------- */
 const K={
- ein:{c:"#e9e2d4",l:"Incoming",p:"M4 13l2.5-7h11L20 13v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z M4 13h4.5l1 2h5l1-2H20"},
- ki:{c:"#d8d3e4",l:"Legal AI",p:"M11 3l1.8 4.6 4.7 1.9-4.7 1.9L11 16l-1.8-4.6-4.7-1.9 4.7-1.9z M18.5 14.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z"},
- code:{c:"#cdd7e2",l:"Fixed code",g:"§"},
- akte:{c:"#bdb6a9",l:"Case file",p:"M3 7a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"},
- doc:{c:"#ddd5c6",l:"Draft",p:"M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z M14 3v5h5 M8 13h8 M8 17h5"},
- mail:{c:"#c6d0da",l:"E-mail",p:"M3 6h18v12H3z M3 7l9 6 9-6"},
- mensch:{c:"#ff8a4d",l:"Human decides",p:"M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M4 21a8 8 0 0 1 16 0"},
- alarm:{c:"#ff5d4f",l:"Alarm",p:"M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z M10 21h4"},
- uhr:{c:"#e4d6bb",l:"Schedule",p:"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M12 7v5l3 2"},
- schild:{c:"#a8c8b0",l:"Secured",p:"M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z M9 12l2 2 4-4.5"},
- ok:{c:"#a8c8b0",l:"Done",p:"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M8 12l3 3 5-6"},
- handy:{c:"#d9ccc2",l:"Phone",p:"M8 2h8a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z M11 18h2"},
- link:{c:"#c6d0da",l:"Link",p:"M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1 M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"},
- ablage:{c:"#bcc6d2",l:"Storage",p:"M7 18a4 4 0 0 1-.5-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"}
+ ein:{c:"var(--Le9e2d4,#e9e2d4)",l:"Incoming",p:"M4 13l2.5-7h11L20 13v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z M4 13h4.5l1 2h5l1-2H20"},
+ ki:{c:"var(--Ld8d3e4,#d8d3e4)",l:"Legal AI",p:"M11 3l1.8 4.6 4.7 1.9-4.7 1.9L11 16l-1.8-4.6-4.7-1.9 4.7-1.9z M18.5 14.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z"},
+ code:{c:"var(--Lcdd7e2,#cdd7e2)",l:"Fixed code",g:"§"},
+ akte:{c:"var(--Lbdb6a9,#bdb6a9)",l:"Case file",p:"M3 7a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"},
+ doc:{c:"var(--Lddd5c6,#ddd5c6)",l:"Draft",p:"M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z M14 3v5h5 M8 13h8 M8 17h5"},
+ mail:{c:"var(--Lc6d0da,#c6d0da)",l:"E-mail",p:"M3 6h18v12H3z M3 7l9 6 9-6"},
+ mensch:{c:"var(--Lff8a4d,#ff8a4d)",l:"Human decides",p:"M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M4 21a8 8 0 0 1 16 0"},
+ alarm:{c:"var(--Lff5d4f,#ff5d4f)",l:"Alarm",p:"M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z M10 21h4"},
+ uhr:{c:"var(--Le4d6bb,#e4d6bb)",l:"Schedule",p:"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M12 7v5l3 2"},
+ schild:{c:"var(--La8c8b0,#a8c8b0)",l:"Secured",p:"M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z M9 12l2 2 4-4.5"},
+ ok:{c:"var(--La8c8b0,#a8c8b0)",l:"Done",p:"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M8 12l3 3 5-6"},
+ handy:{c:"var(--Ld9ccc2,#d9ccc2)",l:"Phone",p:"M8 2h8a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z M11 18h2"},
+ link:{c:"var(--Lc6d0da,#c6d0da)",l:"Link",p:"M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1 M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"},
+ ablage:{c:"var(--Lbcc6d2,#bcc6d2)",l:"Storage",p:"M7 18a4 4 0 0 1-.5-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"}
 };
 const CARRY={ein:"doc",mail:"mail",doc:"doc",link:"link",alarm:"alarm",handy:"alarm",uhr:"uhr",ki:"doc",code:"doc",akte:"akte",mensch:"doc",ok:"ok",ablage:"akte"};
-const ST={e:["In use","#86c29b"],p:["Trial run","#d8b46c"],t:["Pilot","#9aa3b5"]};
+const ST={e:["In use","var(--L86c29b,#86c29b)"],p:["Trial run","var(--Ld8b46c,#d8b46c)"],t:["Pilot","var(--L9aa3b5,#9aa3b5)"]};
 
 /* ---------- Inhalte ---------- */
 const B=[
-{id:"eingang",n:"Inbox",c:"#8ea2cf",show:"kipost",t:"Every beA delivery and every scanned letter is read, classified and checked for deadlines before anyone has to open it.",k:[
+{id:"eingang",n:"Inbox",c:"var(--L8ea2cf,#8ea2cf)",show:"kipost",t:"Every beA delivery and every scanned letter is read, classified and checked for deadlines before anyone has to open it.",k:[
  {id:"kipost",n:"Inbox Guardian",s:"e",t:"Reads every incoming document filed in the case, summarises it, names it, spots deadlines and creates follow-up tasks.",f:[
   ["ein","beA delivery","A submission from the opposing party arrives via beA and is filed in the practice management system."],
   ["ki","Legal AI reads along","The Legal AI summarises the document, gives it a meaningful name and looks for deadlines, each backed by a verbatim quotation."],
@@ -654,7 +764,7 @@ const B=[
   ["code","Only the filed copy","The copy from the beA package is marked, never a draft, an e-mail copy or a duplicate. If the package is missing, a review notice follows after 14 days."],
   ["akte","Symbol in the extra column","Each document carries its symbol in a column of its own. The file can be read at a glance."]]}
 ]},
-{id:"mandant",n:"Client communication",c:"#82adad",show:"kenntnis",t:"Clients learn promptly what is happening in their matter. The automation prepares; people send.",k:[
+{id:"mandant",n:"Client communication",c:"var(--L82adad,#82adad)",show:"kenntnis",t:"Clients learn promptly what is happening in their matter. The automation prepares; people send.",k:[
  {id:"kenntnis",n:"Keeping clients informed",s:"e",t:"For every significant incoming document, prepares a message to the client, with a verified recipient.",f:[
   ["ein","Important document","A judgment, an opponent's submission or a summons arrives."],
   ["ki","Assessment","The automation decides whether the client should be informed."],
@@ -705,7 +815,7 @@ const B=[
   ["code","Recognise","The e-mail is recognised as an invoice."],
   ["mail","Forward","The invoice goes to accounts without anyone lifting a finger."]]}
 ]},
-{id:"fristen",n:"Deadlines and hearings",c:"#c6a583",show:"fristtag",t:"Three safeguards for every deadline expiring today, and a reminder before every court hearing.",k:[
+{id:"fristen",n:"Deadlines and hearings",c:"var(--Lc6a583,#c6a583)",show:"fristtag",t:"Three safeguards for every deadline expiring today, and a reminder before every court hearing.",k:[
  {id:"fristtag",n:"Deadline Guardian",s:"e",t:"The overview in the morning, an early warning in the afternoon, the alarm in the evening, so that no deadline expiring today is missed.",f:[
   ["uhr","08:00 Overview","Every deadline expiring today is listed in the deadline overview."],
   ["handy","14:00 Early warning","If a deadline expiring today is still open, a push notification goes to phone and PC."],
@@ -751,7 +861,7 @@ const B=[
   ["code","Deadline s. 701 ZPO","The deadline for applying for an enforcement order is calculated."],
   ["mensch","Task for the secretary","Due date, deadline and note go to the legal secretary."]]}
 ]},
-{id:"kosten",n:"Fees and costs",c:"#9ea8c0",show:"kfaeigen",t:"No fee is forgotten, no costs assessment order is paid unchecked.",k:[
+{id:"kosten",n:"Fees and costs",c:"var(--L9ea8c0,#9ea8c0)",show:"kfaeigen",t:"No fee is forgotten, no costs assessment order is paid unchecked.",k:[
  {id:"gebuehr",n:"Fee Guardian",s:"e",t:"Recognises from incoming documents when a fee can be billed, such as the hearing fee after a hearing, and makes sure it is booked.",f:[
   ["ein","Minutes","An incoming document shows, for example, that a hearing has taken place."],
   ["ki","Fee recognised","The hearing fee after a hearing, for example, is recognised."],
@@ -808,7 +918,7 @@ const B=[
   ["doc","Instruction","The instruction with documents is ready as a draft."],
   ["ok","Follow up","Documents sent later and queries are tracked."]]}
 ]},
-{id:"netz",n:"Limitation Guardian",c:"#c98d84",show:"netzkette",t:"Under German law, filing a claim suspends the limitation period only once the claim is served. Service relates back to the day of filing only if it follows promptly (s. 167 German Code of Civil Procedure), and that requires the advance on court fees to be paid without delay. The Limitation Guardian holds this chain together, with the Advance Guardian, the Service Guardian and the Dormancy Guardian.",k:[
+{id:"netz",n:"Limitation Guardian",c:"var(--Lc98d84,#c98d84)",show:"netzkette",t:"Under German law, filing a claim suspends the limitation period only once the claim is served. Service relates back to the day of filing only if it follows promptly (s. 167 German Code of Civil Procedure), and that requires the advance on court fees to be paid without delay. The Limitation Guardian holds this chain together, with the Advance Guardian, the Service Guardian and the Dormancy Guardian.",k:[
  {id:"netzkette",n:"The whole chain",s:"e",t:"From the advance on fees to evidenced service: a limitation deadline counts as dealt with only once both are proven.",f:[
   ["doc","Claim filed","The claim is with the court, the advance on fees requested."],
   ["uhr","Advance paid?","Three times every working day the Advance Guardian checks for payment."],
@@ -839,7 +949,7 @@ const B=[
   ["code","Determine the court","Court and case reference are identified; if unclear, the automation asks."],
   ["doc","One draft","Exactly one draft, linked in the case file, without sending."]]}
 ]},
-{id:"akte",n:"Case files and submissions",c:"#a0b59c",show:"anlagen",t:"Order in the case file, exhibits at the push of a button and Legal AI assistants for submissions.",k:[
+{id:"akte",n:"Case files and submissions",c:"var(--La0b59c,#a0b59c)",show:"anlagen",t:"Order in the case file, exhibits at the push of a button and Legal AI assistants for submissions.",k:[
  {id:"anlagen",n:"Preparing exhibits",s:"e",t:"The exhibits listed in a submission are produced as finished PDFs.",f:[
   ["doc","List of exhibits","The submission lists the exhibits C 1, C 2 and so on."],
   ["ki","Find the documents","The matching documents are found in the case file, e-mails and images."],
@@ -863,7 +973,7 @@ const B=[
   ["ki","Evaluate","The expert's questions and deadlines are recognised."],
   ["mensch","Task","The team receives a task."]]}
 ]},
-{id:"betrieb",n:"Who guards the guardians?",c:"#8f98a6",show:"betriebsw",t:"An automation is only as good as its monitoring. If something fails, the firm knows at once.",k:[
+{id:"betrieb",n:"Who guards the guardians?",c:"var(--L8f98a6,#8f98a6)",show:"betriebsw",t:"An automation is only as good as its monitoring. If something fails, the firm knows at once.",k:[
  {id:"betriebsw",n:"Operations Guardian",s:"e",t:"Checks more than 50 services every two minutes. If one fails, an e-mail goes out and a notice appears in the Morning Briefing.",f:[
   ["uhr","Every 2 minutes","The Operations Guardian checks every service."],
   ["code","All running?","Stuck or failed workflows are detected."],
@@ -980,7 +1090,7 @@ function makeStage(host,o){
       :`<rect class="pu" x="-34" y="-34" width="68" height="68" rx="16"/><rect class="bx" x="-34" y="-34" width="68" height="68" rx="16"/>`;
     return `<g class="tl${cls?" "+cls:""}" ${i==null?"":`data-i="${i}"`} style="--k:${kc}" transform="translate(${x} ${y})">${shape}
       <g class="ic" transform="translate(-16 -16) scale(1.333)">${inner(s[0])}</g>
-      <g class="ck" transform="translate(${gate?30:28} -28)"><circle r="9" fill="#a8c8b0"/><path d="M-4 0l3 3 5-6" fill="none" stroke="#0b0b0d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>${lab}</g>`;}
+      <g class="ck" transform="translate(${gate?30:28} -28)"><circle r="9" style="fill:var(--La8c8b0,#a8c8b0)"/><path d="M-4 0l3 3 5-6" fill="none" stroke="#0b0b0d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>${lab}</g>`;}
   function draw(){if(!it)return;const W=cv.clientWidth||700;vert=W<540;const f=it.f,n=f.length,F=it.form,kind=F.k;
     let vw,vh,pts,ed=[],bot="",top="",hand="";X={trig:{},kind};handAcc=null;
     if(vert){vw=360;vh=40+n*104;pts=f.map((s,i)=>[60,58+i*104]);for(let i=0;i<n-1;i++)ed.push(V(60,pts[i][1],60,pts[i+1][1]));}
@@ -1151,12 +1261,12 @@ function showInfo(d){
   const txt=d.depth===0?"Seven areas with "+NW+" guardians and functions. Choose an area to expand it.":d.t;
   const kids=d.kids.length?`<h4>${d.depth===0?"Areas":d.depth===1?"Guardians":"Sub-guardians"}</h4><div class="cl">${d.kids.map(k=>`<button type="button" data-id="${k.id}" style="--c:${k.c}"><i></i>${esc(k.n)}</button>`).join("")}</div>`:"";
   const nb=d.depth>=2?nbOf(d.id):[];
-  const vb=nb.length?`<h4>Connected with</h4><div class="cl">${nb.map(k=>{const x=MAP[k]||TMAP[k];return `<button type="button" data-id="${k}" style="--c:${x.c||"#e9e2d4"}"><i></i>${esc(x.n)}</button>`;}).join("")}</div>`:"";
+  const vb=nb.length?`<h4>Connected with</h4><div class="cl">${nb.map(k=>{const x=MAP[k]||TMAP[k];return `<button type="button" data-id="${k}" style="--c:${x.c||"var(--Le9e2d4,#e9e2d4)"}"><i></i>${esc(x.n)}</button>`;}).join("")}</div>`:"";
   const play=d.depth>=1?`<button type="button" class="btn pri" data-play="${d.id}">${PLAY} Play workflow · ${src.f.length} steps</button>`:"";
   info.innerHTML=`<button type="button" class="x" aria-label="Close">✕</button><div class="eb">${esc(eb)}</div><h3>${d.depth===0?"Law Firm Automation":esc(d.n)}</h3>${st?`<span class="chip" style="--sc:${st[1]}"><i></i>${st[0]}</span>`:""}<p>${esc(txt)}</p>${play}${kids}${vb}`;
   info.hidden=false;}
 function showTool(t){const nb=nbOf(t.k);
-  info.innerHTML=`<button type="button" class="x" aria-label="Close">✕</button><div class="eb">Tool at the centre</div><h3>${esc(t.n)}</h3><p>${esc(t.t)}</p><h4>${nb.length} connections</h4><div class="cl">${nb.map(k=>{const x=MAP[k]||TMAP[k];return `<button type="button" data-id="${k}" style="--c:${x.c||"#e9e2d4"}"><i></i>${esc(x.n)}</button>`;}).join("")}</div>`;
+  info.innerHTML=`<button type="button" class="x" aria-label="Close">✕</button><div class="eb">Tool at the centre</div><h3>${esc(t.n)}</h3><p>${esc(t.t)}</p><h4>${nb.length} connections</h4><div class="cl">${nb.map(k=>{const x=MAP[k]||TMAP[k];return `<button type="button" data-id="${k}" style="--c:${x.c||"var(--Le9e2d4,#e9e2d4)"}"><i></i>${esc(x.n)}</button>`;}).join("")}</div>`;
   info.hidden=false;}
 
 /* ---------- Orbit ---------- */
@@ -1177,13 +1287,13 @@ const ON=[];const OK={};
   const olr=$("#olr"),oedg=$("#oedg"),onod=$("#onod");
   TOOLS.forEach((t,j)=>{const k="t:"+t[0];const g=document.createElementNS(SVGNS,"g");g.setAttribute("class","on tool");g.setAttribute("tabindex","0");g.setAttribute("role","button");g.setAttribute("aria-label","Tool "+t[1]);
     g.innerHTML=`<circle class="hit" r="26"/><circle class="c" r="16"/><g class="ic" transform="translate(-9 -9) scale(.75)">${inner({bea:"ein",ks:"akte",out:"mail",ki:"ki",sp:"ablage",mm:"mail",handy:"handy"}[t[0]])}</g><text y="32">${esc(t[1])}</text>`;
-    onod.appendChild(g);const o={k,el:g,type:"tool",j,c:"#e9e2d4",n:t[1]};ON.push(o);OK[k]=o;});
+    onod.appendChild(g);const o={k,el:g,type:"tool",j,c:"var(--Le9e2d4,#e9e2d4)",n:t[1]};ON.push(o);OK[k]=o;});
   B.forEach((b,i)=>{const lr=document.createElementNS(SVGNS,"ellipse");lr.setAttribute("class","lring");lr.style.setProperty("--c",b.c);olr.appendChild(lr);
     const g=document.createElementNS(SVGNS,"g");g.setAttribute("class","on hub");g.style.setProperty("--c",b.c);g.setAttribute("tabindex","0");g.setAttribute("role","button");g.setAttribute("aria-label","Area "+b.n);
     g.innerHTML=`<circle class="hit" r="34"/><circle class="halo" r="32"/><circle class="core" r="17"/><text y="50">${esc(b.n)}</text>`;g._t=g.querySelector("text");
     onod.appendChild(g);const ob={k:b.id,el:g,type:"hub",i,c:b.c,n:b.n,lr};ON.push(ob);OK[b.id]=ob;
     const m2=b.kids;m2.forEach((d,j)=>{const mk=(dd,lv,pa,sub,ns)=>{const g=document.createElementNS(SVGNS,"g");g.setAttribute("class","on moon d"+lv);g.style.setProperty("--c",b.c);g.setAttribute("tabindex","0");g.setAttribute("role","button");g.setAttribute("aria-label",dd.n);
-        g.innerHTML=`<circle class="hit" r="${lv===2?16:12}"/><circle class="sd" r="${lv===2?11:7.5}" stroke="${ST[dd.s][1]}" opacity=".7"/><circle class="mc" r="${lv===2?7.5:4.8}"/><text>${esc(dd.n)}</text>`;
+        g.innerHTML=`<circle class="hit" r="${lv===2?16:12}"/><circle class="sd" r="${lv===2?11:7.5}" style="stroke:${ST[dd.s][1]}" opacity=".7"/><circle class="mc" r="${lv===2?7.5:4.8}"/><text>${esc(dd.n)}</text>`;
         onod.appendChild(g);const o={k:dd.id,el:g,type:"moon",lv,b:ob,j,n2:m2.length,sub,ns,c:b.c,n:dd.n,tx:g.querySelector("text")};ON.push(o);OK[dd.id]=o;};
       mk(d,2,null,0,0);d.kids.forEach((s,m)=>mk(s,3,d,m,d.kids.length));});});
   EL.forEach(([a,b])=>{const g=document.createElementNS(SVGNS,"g");g.setAttribute("class","eg");const ca=OK[a].type==="tool"?OK[b].c:OK[a].c;g.style.setProperty("--c",ca);
@@ -1336,7 +1446,7 @@ document.querySelectorAll(".ss").forEach(o=>[...o.children].forEach((li,i)=>li.d
 /* ---------- Szene 1: Eingang ---------- */
 const sv1=$("#sv1");
 (function(){const P="M58 60C330 20 80 250 270 290S420 300 352 392";
-  const ST1=[["ein","beA",0,"#e9e2d4"],["ki","Legal AI",.28,"#d8d3e4"],["code","Deadline",.52,"#cdd7e2"],["akte","Case file",.76,"#bdb6a9"],["mensch","Human",1,"#ff8a4d"]];
+  const ST1=[["ein","beA",0,"var(--Le9e2d4,#e9e2d4)"],["ki","Legal AI",.28,"var(--Ld8d3e4,#d8d3e4)"],["code","Deadline",.52,"var(--Lcdd7e2,#cdd7e2)"],["akte","Case file",.76,"var(--Lbdb6a9,#bdb6a9)"],["mensch","Human",1,"var(--Lff8a4d,#ff8a4d)"]];
   sv1.innerHTML=`<defs><radialGradient id="plg1" cx="35%" cy="30%"><stop offset="0" stop-color="#3e548f"/><stop offset=".6" stop-color="#172142"/><stop offset="1" stop-color="#0a0f1f"/></radialGradient>
    <radialGradient id="plh1"><stop offset=".55" stop-color="rgba(255,122,53,0)"/><stop offset=".72" stop-color="rgba(255,122,53,.28)"/><stop offset="1" stop-color="rgba(255,122,53,0)"/></radialGradient></defs>
    <g class="planet"><circle cx="512" cy="470" r="104" fill="url(#plh1)"/><circle cx="512" cy="470" r="64" fill="url(#plg1)" stroke="rgba(255,178,122,.4)"/>
@@ -1361,11 +1471,11 @@ const sv2=$("#sv2");
   for(let i=0;i<60;i++){const l=i%5?7:15;const [x1,y1]=P(i*6,R-l),[x2,y2]=P(i*6,R);h+=`<line class="tick${i%5?"":" big"}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;}
   [[12,0],[3,90],[6,180],[9,270]].forEach(([n,a])=>{const [x,y]=P(a,R-38);h+=`<text class="num" x="${x}" y="${(+y+8).toFixed(1)}">${n}</text>`;});
   h+=`<path class="parc" id="s2a"/>`;
-  const MK=[[480,"mail","#e9e2d4"],[840,"handy","#e9e2d4"],[985,"alarm","#ff5d4f"],[1050,"alarm","#ff5d4f"]];
+  const MK=[[480,"mail","var(--Le9e2d4,#e9e2d4)"],[840,"handy","var(--Le9e2d4,#e9e2d4)"],[985,"alarm","var(--Lff5d4f,#ff5d4f)"],[1050,"alarm","var(--Lff5d4f,#ff5d4f)"]];
   MK.forEach((m,i)=>{const a=m[0]*.5;const [x,y]=P(a,R+2);h+=`<g class="mk" data-i="${i}" style="--k:${m[2]}" transform="translate(${x} ${y})"><circle class="b" r="19"/><g class="ic" transform="translate(-10 -10) scale(.8333)">${inner(m[1])}</g></g>`;});
   h+=`<g class="hand" id="s2h"><line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy-150}"/><circle cx="${cx}" cy="${cy}" r="8"/></g>
    <g class="readg"><text class="read" id="s2t" x="${cx}" y="${cy+78}">08:00</text><text class="readl" id="s2l" x="${cx}" y="${cy+104}">Deadline overview</text></g>
-   <g class="okc"><circle cx="${cx}" cy="${cy+70}" r="26" fill="#a8c8b0"/><path d="M${cx-11} ${cy+70}l7 7 14-15" fill="none" stroke="#0b0d16" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><text class="readl" x="${cx}" y="${cy+124}" style="fill:#a8c8b0">Struck off by the lawyer</text></g>`;
+   <g class="okc"><circle cx="${cx}" cy="${cy+70}" r="26" style="fill:var(--La8c8b0,#a8c8b0)"/><path d="M${cx-11} ${cy+70}l7 7 14-15" fill="none" stroke="#0b0d16" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><text class="readl" x="${cx}" y="${cy+124}" style="fill:var(--La8c8b0,#a8c8b0)">Struck off by the lawyer</text></g>`;
   sv2.innerHTML=h;
   const arc=$("#s2a"),hand=$("#s2h"),tt=$("#s2t"),tl=$("#s2l"),mks=[...sv2.querySelectorAll(".mk")],lis=[...document.querySelectorAll("#s-fristen .ss li")];
   hand.style.transformOrigin=`${cx}px ${cy}px`;hand.style.transformBox="view-box";
@@ -1380,15 +1490,15 @@ const sv2=$("#sv2");
 
 /* ---------- Szene 3: Verjährungskette ---------- */
 const sv3=$("#sv3");
-(function(){const N=[["doc","Claim",90,395,"#ddd5c6"],["uhr","Advance",190,250,"#e4d6bb"],["doc","Enquiry",330,170,"#ddd5c6"],["code","Service",470,215,"#cdd7e2"],["schild","Secured",560,350,"#a8c8b0"]];
+(function(){const N=[["doc","Claim",90,395,"var(--Lddd5c6,#ddd5c6)"],["uhr","Advance",190,250,"var(--Le4d6bb,#e4d6bb)"],["doc","Enquiry",330,170,"var(--Lddd5c6,#ddd5c6)"],["code","Service",470,215,"var(--Lcdd7e2,#cdd7e2)"],["schild","Secured",560,350,"var(--La8c8b0,#a8c8b0)"]];
   let seed=3;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
   let belt="";for(let i=0;i<110;i++){const a=rnd()*Math.PI*2,r=250+rnd()*70;const s=rnd()*3.2+.6;belt+=`<ellipse cx="${(r*Math.cos(a)).toFixed(1)}" cy="${(r*Math.sin(a)).toFixed(1)}" rx="${s.toFixed(1)}" ry="${(s*.8).toFixed(1)}" fill="rgba(${rnd()>.5?"200,180,160":"150,160,190"},${(rnd()*.5+.2).toFixed(2)})"/>`;}
   let h=`<g transform="translate(320 300) scale(1 .42)"><g class="belt">${belt}</g></g><ellipse class="shield" cx="325" cy="285" rx="300" ry="190"/>`;
   const segs=[];for(let i=0;i<N.length-1;i++){const [,,x1,y1]=N[i],[,,x2,y2]=N[i+1];const mx=(x1+x2)/2,my=(y1+y2)/2-40;segs.push(`M${x1} ${y1}Q${mx} ${my} ${x2} ${y2}`);}
-  segs.forEach((d,i)=>{h+=`<path class="lnk" d="${d}"/><path class="lnkon" data-s="${i}" d="${d}" style="--k:${N[i+1][4]}" stroke="${N[i+1][4]}"/><path class="flow" data-f="${i}" d="${d}"/>`;});
+  segs.forEach((d,i)=>{h+=`<path class="lnk" d="${d}"/><path class="lnkon" data-s="${i}" d="${d}" style="--k:${N[i+1][4]};stroke:${N[i+1][4]}"/><path class="flow" data-f="${i}" d="${d}"/>`;});
   h+=`<path class="s-base" id="s3loop" d="M470 185C470 95 330 80 330 140" style="stroke:rgba(255,178,122,.5)"/><text class="lpt" id="s3lt" x="400" y="88" opacity="0">↺ weekly</text>`;
   N.forEach((n,i)=>{h+=`<g class="stn nn" style="--k:${n[4]}" transform="translate(${n[2]} ${n[3]})"><circle class="ring" r="26"/><circle class="b" r="24"/><g class="ic" transform="translate(-12 -12)">${inner(n[0])}</g><text y="46" text-anchor="middle">${n[1]}</text></g>`;});
-  h+=`<g class="okc" transform="translate(600 300)"><circle r="16" fill="#a8c8b0"/><path d="M-7 0l4.5 4.5 9-10" fill="none" stroke="#0b0d16" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+  h+=`<g class="okc" transform="translate(600 300)"><circle r="16" style="fill:var(--La8c8b0,#a8c8b0)"/><path d="M-7 0l4.5 4.5 9-10" fill="none" stroke="#0b0d16" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>`;
   sv3.innerHTML=h;
   const ons=[...sv3.querySelectorAll(".lnkon")],fls=[...sv3.querySelectorAll(".flow")],nds=[...sv3.querySelectorAll(".nn")],lis=[...document.querySelectorAll("#s-netz .ss li")],lp=$("#s3loop"),lt=$("#s3lt");
   ons.forEach(e=>{e._l=e.getTotalLength();e.style.strokeDasharray=e._l;e.style.strokeDashoffset=e._l;});
@@ -1774,6 +1884,17 @@ let saved="0";try{saved=localStorage.getItem(KEY)||"0";}catch(e){}
 if(saved==="1"){btn.setAttribute("aria-pressed","true");btn.querySelector(".tn-an").style.display="";btn.querySelector(".tn-aus").style.display="none";armed=true;
   const go=e=>{if(!armed||e.target.closest("#ton"))return;armed=false;["pointerdown","keydown","touchstart"].forEach(k=>removeEventListener(k,go,true));setOn(true,false);};
   ["pointerdown","keydown","touchstart"].forEach(k=>addEventListener(k,go,true));}
+})();
+</script>
+<script>
+(function(){var b=document.getElementById("thema"),h=document.documentElement,l=b.dataset.l.split("|");
+function upd(){var hell=h.classList.contains("light");b.setAttribute("aria-label",hell?l[1]:l[0]);b.title=hell?l[3]:l[2];}
+upd();
+b.addEventListener("click",function(){var hell=!h.classList.contains("light");
+ function set(){h.classList.toggle("light",hell);upd();}
+ try{localStorage.setItem("ka-theme",hell?"light":"dark");}catch(e){}
+ var still=h.classList.contains("rm")||matchMedia("(prefers-reduced-motion: reduce)").matches;
+ if(document.startViewTransition&&!still){var r=b.getBoundingClientRect();h.style.setProperty("--tx",(r.left+r.width/2)+"px");h.style.setProperty("--ty",(r.top+r.height/2)+"px");document.startViewTransition(set);}else set();});
 })();
 </script>
 </body>
