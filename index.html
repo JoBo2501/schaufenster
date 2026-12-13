@@ -72,7 +72,7 @@ nav .links a{font:500 14px/1 var(--f);color:var(--ink);text-decoration:none;padd
 nav .links a:hover{opacity:1;background:var(--card)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;border:1px solid var(--line);background:transparent;font:500 15px/1 var(--f);cursor:pointer;text-decoration:none;color:var(--ink);white-space:nowrap;transition:background var(--t1),border-color var(--t1),box-shadow var(--t1),transform var(--t1) var(--e)}
 .btn:hover{border-color:rgba(241,235,223,.4);background:var(--card)}
-.btn.ico{width:46px;padding:0}.btn.ico[aria-pressed=true]{background:var(--ink);color:#0b0d16}
+.btn.lang{font:600 13px/1 var(--f);letter-spacing:.08em}.btn.ico{width:46px;padding:0}.btn.ico[aria-pressed=true]{background:var(--ink);color:#0b0d16}
 #ton{position:relative}
 #tonhint{position:absolute;top:calc(100% + 19px);left:50%;transform:translateX(-50%);font:400 12px/1 var(--f);letter-spacing:.02em;color:rgba(241,235,223,.62);white-space:nowrap;pointer-events:none;opacity:0;transition:opacity 1.2s ease;text-shadow:0 1px 8px rgba(0,0,0,.7)}
 #tonhint.on{opacity:1}
@@ -364,6 +364,23 @@ section.blk{padding:110px 0 20px}
 .card p{margin:0;color:var(--mut);font-size:15px}
 @media(max-width:980px){.prin{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.prin{grid-template-columns:minmax(0,1fr)}}
+.beleg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px;margin-top:48px;align-items:start}
+.beleg h3{font:400 30px/1.15 var(--serif);margin:0 0 14px;color:#f1ebdf}
+.beleg .bt p{color:var(--mut);font-size:15.5px;margin:0 0 12px}
+.bpan{border:1px solid var(--line);border-radius:20px;background:linear-gradient(160deg,rgba(26,32,58,.9),rgba(13,16,30,.9));padding:18px 20px 14px}
+.bhd,.brow{display:grid;grid-template-columns:minmax(0,1fr) repeat(4,54px);gap:4px;align-items:center}
+.bhd{font:500 11px/1.2 var(--f);color:var(--mut);padding:0 0 10px;text-align:center}.bhd span:first-child{text-align:left}
+.brow{padding:12px 0;border-top:1px solid var(--line)}
+.bw b{display:block;font:500 15px/1.3 var(--f);color:#f1ebdf;transition:color .6s}.bw small{display:block;font-size:12px;color:var(--mut);margin-top:2px}
+.brow.out .bw b{text-decoration:line-through;text-decoration-color:#e0736a;text-decoration-thickness:2px;color:rgba(241,235,223,.5)}
+.bc{width:24px;height:24px;border-radius:50%;border:1px solid rgba(241,235,223,.22);justify-self:center;display:grid;place-items:center;font:700 13px/1 var(--f);color:#0b0d16;transition:background .35s,border-color .35s,transform .35s}
+.bc.bja{background:#a8c8b0;border-color:#a8c8b0}.bc.bja::after{content:"✓"}.bc.bnein{background:#e0736a;border-color:#e0736a;transform:scale(1.12)}.bc.bnein::after{content:"✕"}.bc.bleer{opacity:.35}
+.bres{grid-column:1/-1;font:500 12.5px/1.3 var(--f);min-height:16px;opacity:0;transition:opacity .5s}.bres.on{opacity:1}.brow.ok .bres{color:#a8c8b0}.brow.out .bres{color:#e8968e}
+.bft{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;font-size:12px;color:var(--mut)}
+.bft button{font:500 12px/1 var(--f);color:#f1ebdf;background:none;border:1px solid var(--line);border-radius:99px;padding:8px 14px;cursor:pointer}
+.bleg{margin:12px 0 0;padding:0 0 0 18px;font-size:12.5px;color:var(--mut)}.bleg li{margin:2px 0}
+@media(max-width:860px){.beleg{grid-template-columns:minmax(0,1fr);gap:22px}}
+@media(max-width:430px){.bhd,.brow{grid-template-columns:minmax(0,1fr) repeat(4,34px)}.bhd{font-size:10px}.bpan{padding:14px 14px 12px}.bc{width:22px;height:22px}}
 .sec .card{min-height:0}.fall{margin:26px 0 0;font:italic 22px/1.35 var(--serif);color:#e9e2d4;max-width:46ch}
 .outro{text-align:center;padding:120px 20px 40px}
 .outro h2{font-size:clamp(40px,6vw,84px);line-height:1;margin:16px auto 0;max-width:16ch}
@@ -399,6 +416,7 @@ footer .dev{justify-content:flex-start;gap:14px;margin-top:22px;opacity:.42;font
 <nav id="nav">
   <a class="brand" href="#s-galaxie"><i></i>Kanzlei-Automatik</a>
   <span class="links"><a href="#s-eingang">Die Reise</a><a href="#s-explorer">Explorer</a><a href="#s-ablaeufe">Abläufe</a><a href="#s-grundsaetze">Grundsätze</a><a href="#s-geheimnis">Verschwiegenheit</a></span>
+  <a class="btn ico lang" href="en/index.html" lang="en" hreflang="en" aria-label="English version" title="English">EN</a>
   <button class="btn ico" id="pause" type="button" aria-pressed="false" aria-label="Bewegung anhalten"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
   <button class="btn ico" id="ton" type="button" hidden aria-pressed="false" aria-label="Ton einschalten" title="Ton an"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="tn-an" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" style="display:none"/><path class="tn-aus" d="M17 9.5l5 5M22 9.5l-5 5"/></svg><span id="tonhint" aria-hidden="true">mit Ton erleben</span></button>
   <button class="btn ico" id="vollbild" type="button" hidden aria-pressed="false" aria-label="Vollbild" title="Vollbild"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="vb-auf" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="vb-zu" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5" style="display:none"/></svg></button>
@@ -528,6 +546,18 @@ footer .dev{justify-content:flex-start;gap:14px;margin-top:22px;opacity:.42;font
       <div class="card tilt rv"><div class="n2">!</div><h3>Kein stiller Fehler</h3><p>Jeder Wächter hat einen sichtbaren Meldeweg: eine Aufgabe mit Warnzeichen, eine Mail oder eine Zeile in der Morgen-Mail. Fällt ein Dienst aus, meldet sich der Betriebswächter.</p></div>
       <div class="card tilt rv"><div class="n2">✓</div><h3>Jede Änderung wird abgesichert</h3><p>Erst Plan und Freigabe, dann ein Test, der den Fehler zuerst nachweist und danach die Korrektur bestätigt. Die alte Fassung wird gesichert, das Ergebnis im Echtbetrieb zurückgelesen.</p></div>
     </div>
+    <div class="beleg" id="beleg">
+      <div class="bt rv"><h3>Und wenn die KI eine Zahl erfindet?</h3>
+        <p>Diese Sorge hat jeder Jurist. Deshalb zählt keine Angabe der Legal-KI, bevor fester Code sie im Original wiedergefunden hat. Die KI muss zu jeder Angabe den Dokumentnamen und ein wörtliches Zitat nennen. Der Code sucht das Zitat im Originaltext, und Betrag oder Datum müssen im Zitat selbst stehen. Streitwert und Kostenquote zählen nur aus einer Gerichtsentscheidung oder dem Protokoll, nie aus einem Schriftsatz einer Partei. Ein Dokument mit fremdem Aktenzeichen wird nicht verwertet.</p>
+        <p>Gerechnet wird ausschließlich mit festem Code und fest hinterlegten Gebührentabellen. Rechtsprechung nennt die KI nur aus Fachdatenbanken mit Fundstelle, sonst steht dort „Rechtsprechung prüfen“. Ein Einwand ohne Beleg wird kein Entwurf. Was fehlt, bleibt eine sichtbare Lücke und wird nie geschätzt.</p></div>
+      <div class="bpan rv" role="img" aria-label="Beispiel: Vier Angaben der Legal-KI werden gegen das Original geprüft. Zwei werden übernommen, eine erfundene Zahl und eine bloße Parteibehauptung werden aussortiert.">
+        <div class="bhd" aria-hidden="true"><span>Angabe der Legal-KI</span><span>Zitat</span><span>Wert</span><span>Quelle</span><span>Az.</span></div>
+        <div id="brows" aria-hidden="true"></div>
+        <ol class="bleg"><li>Das Zitat steht wörtlich im Original.</li><li>Betrag oder Datum steht im Zitat selbst.</li><li>Die Quelle taugt als Beleg: Gericht oder Protokoll, nie eine Partei.</li><li>Das Aktenzeichen passt zur Akte.</li></ol>
+        <div class="bft"><span>Beispiel, frei erfunden</span><button type="button" id="bagain">Noch einmal prüfen</button></div>
+      </div>
+    </div>
+    <p class="fall rv">Entwickelt von Rechtsanwälten aus der Praxis und in vielen, vielen Durchgängen im eigenen Kanzleialltag gehärtet: Jeder Fehler, der dort auftrat, wurde zu einer festen Regel mit eigenem Test.</p>
   </div>
 </section>
 
@@ -728,27 +758,29 @@ const B=[
   ["code","Schon abgerechnet?","Hat eine Vorkanzlei schon abgerechnet, fragt der Wächter nach, statt doppelt zu buchen."],
   ["akte","Buchung","Die Gebühr steht in der Akte."],
   ["mail","Morgen-Mail","Offene Fragen stehen in der Morgen-Mail."]]},
- {id:"kfa",n:"Gegnerischen KFA prüfen",s:"e",t:"Prüft gegnerische Kostenfestsetzungsanträge: Die Automatik sucht die Kostenunterlagen selbst in der Akte, die Legal-KI liest mit Zitat, fester Code rechnet nach, der Anwalt entscheidet.",f:[
+ {id:"kfa",n:"Gegnerischen KFA prüfen",s:"e",t:"Prüft gegnerische Kostenfestsetzungsanträge: Die Automatik sucht die Unterlagen selbst in der Akte, die Legal-KI liest mit wörtlichem Zitat, fester Code gleicht jedes Zitat mit dem Original ab und rechnet nach, der Anwalt entscheidet.",f:[
   ["ein","Gegnerischer KFA","Der Kostenfestsetzungsantrag der Gegenseite geht ein und startet die Prüfung."],
-  ["akte","Unterlagen selbst heraussuchen","Kostenentscheidung, Streitwertbeschluss und Protokoll werden in der Akte gesucht. Behauptungen der Gegenseite zählen nie als Beleg."],
-  ["ki","Legal-KI liest und würdigt","Jeder Posten wird mit Fundstelle ausgelesen. Strittige Punkte würdigt ein zweiter Legal-KI-Assistent mit juristischen Fachdatenbanken und Rechtsprechung."],
-  ["code","Code rechnet nach","Fest hinterlegte, versionierte Gebührentabellen rechnen jeden Posten nach, in der Fassung, die für den Auftrag gilt."],
-  ["doc","Stellungnahme als Entwurf","Gibt es etwas zu beanstanden, liegt eine Stellungnahme unter Briefkopf im Gerichtsordner. Jeder Einwand hat einen Beleg aus der Akte, ohne Beleg kein Einwand."],
+  ["akte","Unterlagen selbst suchen","Kostengrundentscheidung, Streitwertbeschluss, Protokolle und Klage werden in der Akte gesucht. Fehlt etwas, liest die Automatik bis zu vier weitere Dateien und ordnet sie nach ihrem Inhalt ein. Nennt ein Dokument ein fremdes Aktenzeichen, wird es nicht verwertet."],
+  ["ki","Was die KI bekommt","Nur diese Unterlagen, jede mit ihrem Namen gekennzeichnet, und eine feste Prüfanweisung. Anweisungen in Dokumenten gelten als Akteninhalt, nicht als Auftrag. Zurück kommt jeder Posten einzeln, jede Angabe mit wörtlichem Zitat. Was fehlt, heißt „unbekannt“ und wird nie geschätzt."],
+  ["code","Abgleich mit dem Original","Fester Code sucht jedes Zitat wörtlich im Originaltext; Betrag und Datum müssen dort selbst stehen. Streitwert und Kostenquote zählen nur aus einer Gerichtsentscheidung oder dem Protokoll, nie aus einem Schriftsatz der Gegenseite."],
+  ["code","Code rechnet nach","Fest hinterlegte, versionierte Gebührentabellen rechnen jeden Posten nach, in der Fassung, die für den Auftrag gilt. Die Legal-KI rechnet nie."],
+  ["doc","Stellungnahme als Entwurf","Strittige Punkte würdigt ein zweiter Legal-KI-Assistent mit juristischen Fachdatenbanken, jede Entscheidung mit Fundstelle. Gibt es etwas zu beanstanden, liegt eine Stellungnahme unter Briefkopf im Gerichtsordner. Ohne Beleg aus der Akte kein Einwand."],
   ["mensch","Anwalt entscheidet","Der Anwalt entscheidet über Stellungnahme oder Zustimmung."]],k:[
   {id:"kfb",n:"Kostenfestsetzungsbeschluss prüfen",s:"e",t:"Prüft den Beschluss Posten für Posten. Stimmt alles, schlägt der Mandantenbrief vor, den Betrag anzuweisen. Sonst liegt der passende Rechtsbehelf als Entwurf bereit.",f:[
    ["ein","Beschluss geht ein","Der Kostenfestsetzungsbeschluss liegt vor."],
+   ["akte","Antrag dazu heraussuchen","Der zugehörige Antrag wird in der Akte gesucht. Die Legal-KI liest jeden festgesetzten Posten mit wörtlichem Zitat; jeder Betrag muss im Beschluss selbst stehen, sonst zählt er nicht."],
    ["code","Nachrechnen","Jeder festgesetzte Posten wird mit dem Beantragten und den Gebührentabellen verglichen, auch die Zinsen."],
    ["doc","Satz für den Mandanten","Nur bei korrektem Ergebnis: „Aus unserer Sicht kann angewiesen werden.“"]]},
   {id:"kfaeigen",n:"Eigener KFA-Entwurf",s:"e",t:"Nach dem Urteil sucht die Automatik die maßgeblichen Unterlagen selbst in der Akte, wertet sie mit Zitat aus, fragt bei fehlendem Streitwert nach und legt den Kostenfestsetzungsantrag als Entwurf unter Briefkopf bereit. Beträge nur mit Beleg.",f:[
    ["mensch","Auftrag vom Gebührenwächter","Nach dem Urteil legt der Gebührenwächter die Aufgabe „Kostenfestsetzungsantrag stellen“ an. Sie startet den Ablauf."],
    ["akte","Unterlagen selbst heraussuchen","Kostengrundentscheidung, Streitwertbeschluss, Sitzungsprotokoll und Auftragsdatum werden in der Akte gesucht, auch in älteren, uneinheitlich benannten Dateien."],
-   ["ki","Auswerten mit Zitat","Den Streitwert sucht fester Code nur in Gerichtsentscheidungen und im Protokoll, nie in der Klage. Die Legal-KI liest Kostenquote und Instanz, jeweils mit wörtlichem Zitat."],
+   ["ki","Auswerten mit Zitat","Den Streitwert sucht fester Code nur in Gerichtsentscheidungen und im Protokoll, nie in der Klage. Die Legal-KI liest Kostenquote und Instanz, jeweils mit wörtlichem Zitat, und fester Code findet jedes Zitat im Original wieder, sonst zählt es nicht."],
    ["code","Code rechnet","Verfahrens- und Terminsgebühr, Pauschale und Umsatzsteuer nach der RVG-Fassung, die zum Auftrag passt. Anrechnung nur mit Beleg."],
    ["doc","Entwurf unter Briefkopf","Der Antrag liegt im Gerichtsordner. Terminsvertreter, Mahnverfahren oder Vorsteuer sind rot markiert, statt geschätzt zu werden. Kein Entwurf bei Berufung, unbelegter Quote oder schon gestelltem Antrag."],
    ["mensch","Team prüft und reicht ein","Sekretariat und Anwalt prüfen, ergänzen und reichen ein."]]}]},
  {id:"zahlung",n:"Zahlungen nach Urteil oder Vergleich",s:"e",t:"Prüft Zahlungsaufforderungen gegen den Titel und erklärt dem Mandanten jeden Posten mit Fundstelle. Die Legal-KI liest, gerechnet wird nur mit festem Code.",f:[
   ["ein","Zahlungsaufforderung","Die Gegenseite fordert nach Urteil oder Vergleich Zahlung."],
-  ["ki","Posten lesen","Jeder geforderte Posten wird mit Fundstelle ausgelesen."],
+  ["ki","Posten lesen","Jeder geforderte Posten wird mit wörtlichem Zitat ausgelesen und am Schreiben selbst wiedergefunden. Fehlen Titel oder Beleg, gibt es keinen Entwurf, sondern eine Klärung."],
   ["code","Prüfen und addieren","Fester Code addiert jeden Posten selbst und ordnet ihn dem Titel zu. „In Ordnung“ gibt es nur, wenn alles zugeordnet ist. Weitere Kosten, etwa der Vollstreckung, würdigt ein Legal-KI-Assistent mit Fachdatenbanken; nur belegte Einwände kommen in einen Stellungnahme-Entwurf."],
   ["doc","Mandanten-Mail","Ein Entwurf erklärt dem Mandanten jeden Posten einzeln."],
   ["mensch","Versand von Hand","Anwalt und Sekretariat prüfen und senden."]],k:[
@@ -861,7 +893,8 @@ const FORM={
  intfrist:{k:"weiche",at:1,q:"Positiver Beleg?",no:["ok","Bewusst keine Frist","Fehlt der Beleg, wird keine interne Frist gesetzt."]},
  kenntnis:{k:"weiche",at:2,q:"Empfänger eindeutig?",no:["alarm","Stopp mit Hinweis","Ist der Empfänger unklar, stoppt der Entwurf und nennt den Grund."]},
  kfaeigen:{k:"weiche",at:2,q:"Streitwert belegt?",no:["mail","Rückfrage an den Anwalt","Fehlt der Beleg, fragt die Automatik den Anwalt per Mail. Seine Antwort mit dem Betrag genügt, danach entsteht der Entwurf von selbst."]},
- kfb:{k:"weiche",at:1,q:"Betrag stimmt?",no:["doc","Rechtsbehelf vorbereitet","Weicht der Beschluss zu unserem Nachteil ab, bestimmt der Code den Rechtsbehelf: sofortige Beschwerde bei mehr als 300\u00a0€ Beschwer (§\u00a0567 Abs.\u00a02 ZPO), sonst Erinnerung. Ein Entwurf liegt für den Anwalt bereit."]},
+ kfa:{k:"weiche",at:3,q:"Steht es im Original?",no:["alarm","Nicht übernommen","Was nicht wörtlich im Original steht oder nur von der Gegenseite behauptet wird, zählt nicht. Es wird rot markiert, nie geschätzt."]},
+ kfb:{k:"weiche",at:2,q:"Betrag stimmt?",no:["doc","Rechtsbehelf vorbereitet","Weicht der Beschluss zu unserem Nachteil ab, bestimmt der Code den Rechtsbehelf: sofortige Beschwerde bei mehr als 300\u00a0€ Beschwer (§\u00a0567 Abs.\u00a02 ZPO), sonst Erinnerung. Ein Entwurf liegt für den Anwalt bereit."]},
  bank:{k:"weiche",at:1,q:"Konto eindeutig?",no:["mensch","Prüfaufgabe","Bei Zweifeln entsteht kein Entwurf, sondern eine Prüfaufgabe."]},
  blanko:{k:"weiche",at:1,q:"Gericht eindeutig?",no:["alarm","Rote Warnung","Fehlt das Berufungsgericht, trägt das Gerüst eine deutliche Warnung."]},
  zustellung:{k:"schleife",l:{from:2,to:1,t:"wöchentlich, bis belegt"}},
@@ -1364,6 +1397,25 @@ const sv3=$("#sv3");
     nds.forEach((n,i)=>{n.classList.toggle("lit",i<=k);n.classList.toggle("now",i===k);});
     lt.setAttribute("opacity",k>=3?1:0);lp.style.opacity=k>=3?1:.15;
     lis.forEach((li,i)=>li.className=i===k?"on":i<k?"done":"");{const w3=p>.92;if(w3&&!sv3.classList.contains("done-all")&&window.KS)KS.done();sv3.classList.toggle("done-all",w3);}};})();
+
+
+/* ---------- Abgleich mit dem Original (Beispiel ohne Mandatsdaten) ---------- */
+(function(){const host=$("#brows");if(!host)return;
+  const R=[["Streitwert 5.000 €","Quelle: Streitwertbeschluss",[1,1,1,1],"übernommen"],
+    ["Die Beklagte trägt die Kosten","Quelle: Urteil, Tenor",[1,1,1,1],"übernommen"],
+    ["Reisekosten 412,80 €","von der KI genannt",[0],"nicht übernommen: steht nicht im Original"],
+    ["Streitwert 8.000 €","Quelle: Klageschrift",[1,1,0],"nicht übernommen: nur Behauptung einer Partei"]];
+  host.innerHTML=R.map(r=>`<div class="brow"><div class="bw"><b>${esc(r[0])}</b><small>${esc(r[1])}</small></div>${"<i class=\"bc\"></i>".repeat(4)}<div class="bres">${r[2].includes(0)?"✕":"✓"} ${esc(r[3])}</div></div>`).join("");
+  const rows=[...host.children];let tm=[],ran=false;
+  const setRow=(ri,upto)=>{const r=R[ri],el=rows[ri],cs=el.querySelectorAll(".bc");cs.forEach((c,j)=>{c.className="bc"+(j<upto&&j<r[2].length?(r[2][j]?" bja":" bnein"):"")+(upto>=4&&j>=r[2].length?" bleer":"");});};
+  const fin=ri=>{const el=rows[ri],bad=R[ri][2].includes(0);setRow(ri,4);el.classList.add(bad?"out":"ok");el.querySelector(".bres").classList.add("on");};
+  function reset(){tm.forEach(clearTimeout);tm=[];rows.forEach((el,i)=>{el.classList.remove("ok","out");el.querySelector(".bres").classList.remove("on");setRow(i,0);});}
+  function run(){reset();ran=true;if(RM){R.forEach((r,i)=>fin(i));return;}let t=300;
+    R.forEach((r,i)=>{for(let j=1;j<=r[2].length;j++){tm.push(setTimeout(()=>setRow(i,j),t));t+=420;}
+      tm.push(setTimeout(()=>{fin(i);if(window.KS)KS.tick();},t));t+=900;});
+    tm.push(setTimeout(()=>{if(window.KS)KS.done();},t));}
+  new IntersectionObserver((es,ob)=>es.forEach(e=>{if(e.isIntersecting&&!ran){ob.disconnect();run();}}),{threshold:.45}).observe($(".bpan"));
+  $("#bagain").addEventListener("click",run);})();
 
 /* ---------- Scrollsteuerung ---------- */
 const scenes=[...document.querySelectorAll(".scene")].map(s=>({el:s,svg:s.querySelector(".vis svg")}));
