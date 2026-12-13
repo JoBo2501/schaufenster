@@ -474,12 +474,12 @@ footer .dev{justify-content:flex-start;gap:14px;margin-top:22px;opacity:.42;font
       <ol class="ss">
         <li><b>Klage eingereicht</b><span>Die Klage ist bei Gericht, der Vorschuss ist angefordert.</span></li>
         <li><b>Vorschuss bezahlt?</b><span>Dreimal am Werktag prüft der Vorschusswächter die Zahlung und fragt kurz vor Fristende nach.</span></li>
-        <li><b>Zustellung belegt?</b><span>Nach der Zahlung wird überwacht, ob die Zustellung in der Akte belegt ist (§ 167 ZPO).</span></li>
-        <li><b>Sachstandsanfrage</b><span>Fehlt der Beleg, entsteht wöchentlich ein Entwurf ans Gericht, nie doppelt.</span></li>
+        <li><b>Sachstandsanfrage</b><span>Ist die Zustellung nach der Zahlung noch nicht belegt, entsteht wöchentlich ein Entwurf ans Gericht, nie doppelt.</span></li>
+        <li><b>Zustellung belegt</b><span>Liegt der Zustellungsnachweis in der Akte, enden die Anfragen (§ 167 ZPO).</span></li>
         <li><b>Verjährung im Blick</b><span>Montags eine Übersicht nach Restzeit. Grün erst, wenn bezahlt und zugestellt ist.</span></li>
       </ol>
     </div>
-    <div class="vis"><svg id="sv3" viewBox="30 50 590 420" role="img" aria-label="Kette aus Klage, Vorschuss, Zustellung und Sachstandsanfrage bis zur gesicherten Hemmung der Verjährung"></svg></div>
+    <div class="vis"><svg id="sv3" viewBox="30 50 590 420" role="img" aria-label="Kette aus Klage, Vorschuss, Sachstandsanfrage und Zustellung bis zur gesicherten Hemmung der Verjährung"></svg></div>
   </div>
 </section>
 
@@ -780,8 +780,8 @@ const B=[
  {id:"netzkette",n:"Die ganze Kette",s:"e",t:"Vom Vorschuss bis zur belegten Zustellung: Eine Verjährungsfrist gilt erst als erledigt, wenn beides nachgewiesen ist.",f:[
   ["doc","Klage eingereicht","Die Klage ist bei Gericht, der Vorschuss angefordert."],
   ["uhr","Vorschuss bezahlt?","Dreimal am Werktag prüft der Vorschusswächter die Zahlung."],
-  ["code","Zustellung § 167 ZPO","Nach der Zahlung wird überwacht, ob die Zustellung in der Akte belegt ist."],
-  ["doc","Sachstandsanfrage","Fehlt der Beleg, entsteht wöchentlich ein Entwurf ans Gericht."],
+  ["doc","Sachstandsanfrage","Ist die Zustellung nach der Zahlung noch nicht belegt, entsteht wöchentlich ein Entwurf ans Gericht."],
+  ["code","Zustellung § 167 ZPO","Liegt der Zustellungsnachweis in der Akte, enden die Anfragen."],
   ["alarm","Verjährung nah","Bei höchstens acht Wochen Restzeit: Aufgabe mit höchster Wichtigkeit an den Anwalt."],
   ["ok","Montagsübersicht","Erledigt erst, wenn bezahlt und zugestellt ist."]]},
  {id:"vorschuss",n:"Vorschusswächter",s:"e",t:"Prüft dreimal am Werktag, ob jeder angeforderte Gerichtskostenvorschuss bezahlt ist. Er zahlt und versendet nichts selbst.",f:[
@@ -791,8 +791,8 @@ const B=[
   ["alarm","Gericht mahnt","Mahnt das Gericht, gibt es sofort Alarm."]]},
  {id:"zustellung",n:"Zustellungswächter § 167 ZPO",s:"e",t:"Überwacht nach der Zahlung, ob die Zustellung der Klage belegt ist, damit die Verjährung gehemmt bleibt.",f:[
   ["ok","Vorschuss bezahlt","Die Zahlung ist belegt, die Uhr läuft."],
+  ["doc","Sachstandsanfrage","Ab sieben Tagen ohne Zustellungsnachweis: wöchentlich ein Entwurf ans Gericht, nie doppelt."],
   ["code","Zustellung belegt?","Die Akte wird nach dem Zustellungsnachweis durchsucht."],
-  ["doc","Sachstandsanfrage","Ab sieben Tagen ohne Beleg: wöchentlich ein Entwurf ans Gericht, nie doppelt."],
   ["ok","Überwachung beendet","Ist die Zustellung belegt, endet die Überwachung."]]},
  {id:"verjaehrung",n:"Montagsübersicht Verjährung",s:"e",t:"Montags eine Übersicht aller Verjährungsfristen, eingefärbt nach Restzeit. Die Klammer um alles.",f:[
   ["uhr","Montag 16:30","Die Übersicht kommt jede Woche."],
@@ -865,7 +865,7 @@ const FORM={
  bank:{k:"weiche",at:1,q:"Konto eindeutig?",no:["mensch","Prüfaufgabe","Bei Zweifeln entsteht kein Entwurf, sondern eine Prüfaufgabe."]},
  blanko:{k:"weiche",at:1,q:"Gericht eindeutig?",no:["alarm","Rote Warnung","Fehlt das Berufungsgericht, trägt das Gerüst eine deutliche Warnung."]},
  zustellung:{k:"schleife",l:{from:2,to:1,t:"wöchentlich, bis belegt"}},
- netzkette:{k:"schleife",l:{from:3,to:2,t:"wöchentlich nachfassen"}},
+ netzkette:{k:"schleife",l:{from:3,to:2,t:"wöchentlich, bis belegt"}},
  vorschuss:{k:"schleife",l:{from:1,to:0,t:"dreimal am Werktag"}},
  betriebsw:{k:"schleife",l:{from:2,to:0,t:"alle 2 Minuten"}},
  ruecklauf:{k:"schleife",l:{from:2,to:1,t:"täglich, bis Antwort da"}},
@@ -1347,7 +1347,7 @@ const sv2=$("#sv2");
 
 /* ---------- Szene 3: Verjährungskette ---------- */
 const sv3=$("#sv3");
-(function(){const N=[["doc","Klage",90,395,"#ddd5c6"],["uhr","Vorschuss",190,250,"#e4d6bb"],["code","Zustellung",330,170,"#cdd7e2"],["doc","Sachstand",470,215,"#ddd5c6"],["schild","Gesichert",560,350,"#a8c8b0"]];
+(function(){const N=[["doc","Klage",90,395,"#ddd5c6"],["uhr","Vorschuss",190,250,"#e4d6bb"],["doc","Sachstand",330,170,"#ddd5c6"],["code","Zustellung",470,215,"#cdd7e2"],["schild","Gesichert",560,350,"#a8c8b0"]];
   let seed=3;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
   let belt="";for(let i=0;i<110;i++){const a=rnd()*Math.PI*2,r=250+rnd()*70;const s=rnd()*3.2+.6;belt+=`<ellipse cx="${(r*Math.cos(a)).toFixed(1)}" cy="${(r*Math.sin(a)).toFixed(1)}" rx="${s.toFixed(1)}" ry="${(s*.8).toFixed(1)}" fill="rgba(${rnd()>.5?"200,180,160":"150,160,190"},${(rnd()*.5+.2).toFixed(2)})"/>`;}
   let h=`<g transform="translate(320 300) scale(1 .42)"><g class="belt">${belt}</g></g><ellipse class="shield" cx="325" cy="285" rx="300" ry="190"/>`;
